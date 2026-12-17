@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkEase — Sitabuldi Parking Discovery Map</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css"
+  />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar" class="sidebar" aria-label="Cluster Explorer">
+      <header class="sidebar-header">
+        <div class="brand-row">
+          <div>
+            <h1 class="brand-title">ParkEase</h1>
+            <p class="brand-subtitle" id="locality-name">Sitabuldi, Nagpur</p>
+          </div>
+          <button id="toggle-sidebar-btn" class="icon-btn" title="Collapse sidebar" aria-label="Toggle sidebar">
+            ✕
+          </button>
+        </div>
+        <div class="unverified-banner" role="status">
+          UNVERIFIED PARKING CANDIDATES
+        </div>
+      </header>
+
+      <section class="stats-grid" id="summary-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-clusters">—</span>
+          <span class="stat-label">Clusters</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-assigned">—</span>
+          <span class="stat-label">Assigned Segs</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value" id="stat-unassigned">—</span>
+          <span class="stat-label">Unassigned</span>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Map Layers &amp; Color Mode</h2>
+        <div class="layer-toggles">
+          <label class="toggle-item">
+            <input type="radio" name="color-mode" value="suitability" checked />
+            <span>Suitability Status (Phase 5)</span>
+          </label>
+          <label class="toggle-item">
+            <input type="radio" name="color-mode" value="cluster" />
+            <span>Cluster Colors (Phase 3)</span>
+          </label>
+          <hr class="divider" />
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-clusters" checked />
+            <span>Cluster Polygons</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-segments" checked />
+            <span>Cluster Road Segments</span>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="toggle-unassigned" checked />
+            <span>Unassigned Roads</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2 class="section-title">Suitability Legend</h2>
+        <div class="legend-list">
+          <div class="legend-item">
+            <span class="swatch" style="background:#16a34a;height:4px;border-radius:2px;"></span>
+            <span>Green: Legally verified available</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background:#eab308;height:4px;border-radius:2px;"></span>
+            <span>Yellow: Candidate awaiting inspection</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background:#dc2626;height:4px;border-radius:2px;"></span>
+            <span>Red: Restricted or Rejected</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background:#64748b;height:4px;border-radius:2px;"></span>
+            <span>Grey: Insufficient information</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-section" id="verification-panel" hidden>
+        <div class="details-header">
+          <h2 class="section-title">Field Verification</h2>
+          <button id="close-verify-btn" class="text-btn" type="button">Close</button>
+        </div>
+        <div class="mono" id="verify-segment-label" style="margin-bottom:8px;"></div>
+        <form id="verify-form" class="verify-form">
+          <label>Status
+            <select id="verify-status" required>
+              <option value="Candidate for field inspection">Candidate for field inspection</option>
+              <option value="Needs more information">Needs more information</option>
+              <option value="Legally verified">Legally verified</option>
+              <option value="Restricted">Restricted</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </label>
+          <label class="toggle-item">
+            <input type="checkbox" id="verify-permission" />
+            <span>Legal parking permitted</span>
+          </label>
+          <label>Vehicle types (comma-separated)
+            <input type="text" id="verify-vehicles" placeholder="two_wheeler, car" />
+          </label>
+          <label>Verified capacity (bays)
+            <input type="number" id="verify-capacity" min="0" placeholder="e.g. 8" />
+          </label>
+          <label>Restrictions
+            <input type="text" id="verify-restrictions" placeholder="e.g. No parking 9am-11am" />
+          </label>
+          <label>Verification source *
+            <input type="text" id="verify-source" required placeholder="Field Survey Team A" />
+          </label>
+          <label>Verification date
+            <input type="date" id="verify-date" />
+          </label>
+          <label>Notes / Evidence
+            <textarea id="verify-notes" rows="2" placeholder="Photo ID, signage details..."></textarea>
+          </label>
+          <button type="submit" class="primary-btn">Save Verification</button>
+          <div id="verify-feedback" class="verify-feedback"></div>
+        </form>
+      </section>
+
+      <section class="panel-section cluster-details" id="cluster-details" hidden>
+        <div class="details-header">
+          <h2 class="section-title">Cluster Details</h2>
+          <button id="close-details-btn" class="text-btn" type="button">Clear</button>
+        </div>
+        <div class="details-badge">UNVERIFIED PARKING CANDIDATES</div>
+        <dl class="details-list">
+          <div><dt>Cluster ID</dt><dd id="detail-cluster-id" class="mono"></dd></div>
+          <div><dt>Cluster Name</dt><dd id="detail-cluster-name"></dd></div>
+          <div><dt>Road Segments</dt><dd id="detail-segment-count"></dd></div>
+          <div><dt>Total Road Length</dt><dd id="detail-total-length"></dd></div>
+          <div><dt>Connectivity Score</dt><dd id="detail-connectivity"></dd></div>
+          <div><dt>Verification Status</dt><dd id="detail-status"></dd></div>
+        </dl>
+        <div class="segment-ids-wrap">
+          <div class="segment-ids-title">Segment IDs</div>
+          <ul id="detail-segment-ids" class="segment-ids-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel-section cluster-browser">
+        <div class="browser-header">
+          <h2 class="section-title">Clusters</h2>
+          <span id="cluster-filter-count" class="count-pill">0</span>
+        </div>
+        <input
+          type="search"
+          id="cluster-search"
+          class="search-input"
+          placeholder="Search cluster name or ID..."
+          aria-label="Search clusters"
+        />
+        <ul id="cluster-list" class="cluster-list"></ul>
+      </section>
+    </aside>
+
+    <main class="map-stage">
+      <button id="open-sidebar-btn" class="floating-open-btn" hidden aria-label="Open sidebar">
+        ☰ Clusters
+      </button>
+      <div id="map"></div>
+      <div id="loading-overlay" class="status-overlay">
+        <div class="spinner"></div>
+        <span>Loading Sitabuldi geospatial clusters…</span>
+      </div>
+      <div id="error-banner" class="error-banner" hidden role="alert"></div>
+    </main>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

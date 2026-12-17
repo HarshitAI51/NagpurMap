@@ -1,0 +1,33 @@
+{
+  "input_geojson": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\processed\\sitabuldi_nagpur_roads.geojson",
+  "geographic_crs": "EPSG:4326",
+  "metric_crs": "EPSG:32644",
+  "generated_at": "2026-12-17T06:12:42.841866+00:00",
+  "summary": {
+    "original_feature_count": 153,
+    "generated_segment_count": 282,
+    "total_segment_length_km": 24.886,
+    "graph_node_count": 277,
+    "graph_edge_count": 556,
+    "weakly_connected_components": 30,
+    "strongly_connected_components": 32,
+    "invalid_geometry_count": 0,
+    "zero_length_count": 0,
+    "duplicate_geometry_count": 0
+  },
+  "topology": {
+    "genuine_intersection_nodes": 123,
+    "dead_end_nodes": 141,
+    "oneway_segment_count": 8,
+    "bidirectional_segment_count": 274,
+    "grade_separated_nodes_avoided": 0,
+    "unconnected_2d_crossings": 0,
+    "largest_wcc_nodes": 56,
+    "largest_wcc_share_pct": 20.22,
+    "isolated_component_count": 29
+  },
+  "topology_limitations": [
+    "Candidate-only subgraph has 30 weakly connected components (largest holds 20.22% of nodes) because excluded collector/arterial roads (primary/secondary/tertiary) and unreviewed service roads bridge local pockets.",
+    "141 dead-end nodes exist; some are genuine cul-de-sacs while others terminate at excluded main roads or at the Sitabuldi bounding-box boundary."
+  ]
+}

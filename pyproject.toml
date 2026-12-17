@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parkease"
+version = "0.1.0"
+description = "Intelligent Side-Lane Parking Discovery & Clustering System"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31.0",
+    "shapely>=2.0.0",
+    "geopandas>=0.14.0",
+    "osmnx>=1.9.0",
+    "networkx>=3.2.0",
+    "pyproj>=3.6.0",
+    "pydantic>=2.6.0",
+    "fastapi>=0.115.0",
+    "uvicorn>=0.32.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -1,0 +1,68 @@
+{
+  "extraction_metadata": {
+    "locality_slug": "sitabuldi_nagpur",
+    "locality_name": "Sitabuldi, Nagpur, Maharashtra, India",
+    "bbox": {
+      "south": 21.1365,
+      "west": 79.076,
+      "north": 21.1495,
+      "east": 79.0915
+    },
+    "extracted_at": "2026-12-17T06:08:13.469857+00:00",
+    "source": "OpenStreetMap / Overpass API",
+    "cache_hit": true,
+    "raw_cache_path": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\raw\\sitabuldi_nagpur_3a5058c8ab4e.json",
+    "endpoint_used": null,
+    "query_hash": "3a5058c8ab4e"
+  },
+  "counts": {
+    "raw_ways_total": 341,
+    "candidate_features": 153,
+    "service_review_features": 44,
+    "excluded_ways": 144,
+    "dropped_invalid_geometry": 0,
+    "candidate_named": 7,
+    "candidate_unnamed": 146
+  },
+  "lengths_km": {
+    "candidate_total_km": 24.884,
+    "service_review_total_km": 5.257
+  },
+  "raw_highway_counts": {
+    "secondary": 63,
+    "tertiary": 17,
+    "residential": 138,
+    "primary": 11,
+    "living_street": 14,
+    "trunk": 7,
+    "service": 44,
+    "footway": 23,
+    "secondary_link": 11,
+    "trunk_link": 6,
+    "tertiary_link": 2,
+    "primary_link": 4,
+    "unclassified": 1
+  },
+  "candidate_by_type": {
+    "residential": 138,
+    "living_street": 14,
+    "unclassified": 1
+  },
+  "excluded_by_type": {
+    "secondary": 63,
+    "tertiary": 17,
+    "primary": 11,
+    "trunk": 7,
+    "footway": 23,
+    "secondary_link": 11,
+    "trunk_link": 6,
+    "tertiary_link": 2,
+    "primary_link": 4
+  },
+  "outputs": {
+    "candidate_geojson": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\processed\\sitabuldi_nagpur_roads.geojson",
+    "service_review_geojson": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\processed\\sitabuldi_nagpur_service_roads.geojson",
+    "report_json": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\processed\\sitabuldi_nagpur_extraction_report.json",
+    "report_md": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\processed\\sitabuldi_nagpur_extraction_report.md"
+  }
+}

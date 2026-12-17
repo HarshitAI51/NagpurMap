@@ -1,0 +1,2836 @@
+{
+  "type": "FeatureCollection",
+  "name": "sitabuldi_nagpur_service_roads",
+  "metadata": {
+    "locality_slug": "sitabuldi_nagpur",
+    "locality_name": "Sitabuldi, Nagpur, Maharashtra, India",
+    "bbox": {
+      "south": 21.1365,
+      "west": 79.076,
+      "north": 21.1495,
+      "east": 79.0915
+    },
+    "extracted_at": "2026-12-17T06:08:13.469857+00:00",
+    "source": "OpenStreetMap / Overpass API",
+    "cache_hit": true,
+    "raw_cache_path": "C:\\Users\\hp\\Pictures\\My Personal Projects\\parking\\data\\raw\\sitabuldi_nagpur_3a5058c8ab4e.json",
+    "endpoint_used": null,
+    "query_hash": "3a5058c8ab4e"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0847921,
+            21.1485401
+          ],
+          [
+            79.0846043,
+            21.1486351
+          ],
+          [
+            79.0845507,
+            21.1486952
+          ],
+          [
+            79.0848307,
+            21.1498597
+          ],
+          [
+            79.0848307,
+            21.1499697
+          ],
+          [
+            79.0847975,
+            21.150031
+          ],
+          [
+            79.084702,
+            21.1501098
+          ],
+          [
+            79.0843587,
+            21.1502999
+          ],
+          [
+            79.0840904,
+            21.1506001
+          ],
+          [
+            79.0840243,
+            21.1507082
+          ],
+          [
+            79.0835636,
+            21.1514619
+          ],
+          [
+            79.0833595,
+            21.1517869
+          ],
+          [
+            79.0825889,
+            21.1529221
+          ],
+          [
+            79.0825319,
+            21.1530044
+          ],
+          [
+            79.0824845,
+            21.1530884
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 314123071,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 602.95,
+        "node_count": 15,
+        "start_node_id": 3201698642,
+        "end_node_id": 3201698602,
+        "osm_node_ids": [
+          3201698642,
+          3201698661,
+          3201698612,
+          3201698664,
+          3201698688,
+          3201698585,
+          3201698580,
+          3201698578,
+          3201698576,
+          11402804519,
+          3201698678,
+          3201698626,
+          11402800380,
+          7274269347,
+          3201698602
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0914436,
+            21.1381678
+          ],
+          [
+            79.0919627,
+            21.1381161
+          ],
+          [
+            79.0919252,
+            21.1378516
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 314809241,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 83.77,
+        "node_count": 3,
+        "start_node_id": 3208547540,
+        "end_node_id": 3208547438,
+        "osm_node_ids": [
+          3208547540,
+          3208547446,
+          3208547438
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0734764,
+            21.1406461
+          ],
+          [
+            79.074372,
+            21.1407913
+          ],
+          [
+            79.0760797,
+            21.1410646
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 371688331,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 274.35,
+        "node_count": 3,
+        "start_node_id": 11104547421,
+        "end_node_id": 3752451982,
+        "osm_node_ids": [
+          11104547421,
+          11104547422,
+          3752451982
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0802569,
+            21.1407322
+          ],
+          [
+            79.0804725,
+            21.1407008
+          ],
+          [
+            79.0806449,
+            21.1406523
+          ],
+          [
+            79.0808549,
+            21.1406365
+          ],
+          [
+            79.0809986,
+            21.1406599
+          ],
+          [
+            79.0811433,
+            21.1406695
+          ],
+          [
+            79.081214,
+            21.1406809
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 387325641,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 100.91,
+        "node_count": 7,
+        "start_node_id": 4086997553,
+        "end_node_id": 3906253205,
+        "osm_node_ids": [
+          4086997553,
+          3906252376,
+          3906266260,
+          3906253204,
+          3906252377,
+          3906252866,
+          3906253205
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0806309,
+            21.1427679
+          ],
+          [
+            79.0804309,
+            21.1427834
+          ],
+          [
+            79.080174,
+            21.1428061
+          ],
+          [
+            79.0800518,
+            21.1429155
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 390618684,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 65.19,
+        "node_count": 4,
+        "start_node_id": 3937802437,
+        "end_node_id": 3937817699,
+        "osm_node_ids": [
+          3937802437,
+          3937820002,
+          3937802689,
+          3937817699
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0893376,
+            21.1389856
+          ],
+          [
+            79.0891192,
+            21.1388864
+          ],
+          [
+            79.0887681,
+            21.1388583
+          ],
+          [
+            79.0886343,
+            21.1384435
+          ],
+          [
+            79.0881896,
+            21.1385059
+          ],
+          [
+            79.0880492,
+            21.1383156
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 483722892,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 182.12,
+        "node_count": 6,
+        "start_node_id": 299200130,
+        "end_node_id": 4764641126,
+        "osm_node_ids": [
+          299200130,
+          4764641122,
+          4764641123,
+          4764641124,
+          4764641125,
+          4764641126
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0791981,
+            21.1438642
+          ],
+          [
+            79.0792106,
+            21.1439211
+          ],
+          [
+            79.079276,
+            21.1440709
+          ],
+          [
+            79.0793511,
+            21.1442861
+          ],
+          [
+            79.0794101,
+            21.1443686
+          ],
+          [
+            79.0794933,
+            21.1445037
+          ],
+          [
+            79.0795711,
+            21.1446638
+          ],
+          [
+            79.0796113,
+            21.1447539
+          ],
+          [
+            79.0796784,
+            21.1447689
+          ],
+          [
+            79.0799853,
+            21.1447789
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 737466992,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 147.06,
+        "node_count": 10,
+        "start_node_id": 2252745304,
+        "end_node_id": 6904516205,
+        "osm_node_ids": [
+          2252745304,
+          11402844296,
+          6904516212,
+          6904516211,
+          6904516210,
+          6904516209,
+          6904516208,
+          6904516207,
+          6904516206,
+          6904516205
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783193,
+            21.1440775
+          ],
+          [
+            79.078294,
+            21.1440023
+          ],
+          [
+            79.0779528,
+            21.1421981
+          ],
+          [
+            79.077723,
+            21.1408088
+          ],
+          [
+            79.077714,
+            21.1407115
+          ],
+          [
+            79.0777104,
+            21.1406725
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 738397362,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 382.42,
+        "node_count": 6,
+        "start_node_id": 6914281249,
+        "end_node_id": 7156023722,
+        "osm_node_ids": [
+          6914281249,
+          12536187075,
+          12535673757,
+          6914281248,
+          10665444965,
+          7156023722
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783722,
+            21.1442711
+          ],
+          [
+            79.0785773,
+            21.1443699
+          ],
+          [
+            79.0787396,
+            21.1444762
+          ],
+          [
+            79.0788254,
+            21.1445687
+          ],
+          [
+            79.0788978,
+            21.1446413
+          ],
+          [
+            79.0789407,
+            21.1447489
+          ],
+          [
+            79.0791231,
+            21.1453292
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 738407608,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 148.8,
+        "node_count": 7,
+        "start_node_id": 6914448315,
+        "end_node_id": 6914448306,
+        "osm_node_ids": [
+          6914448315,
+          6914448305,
+          6914448310,
+          6914448309,
+          6914448308,
+          6914448307,
+          6914448306
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783193,
+            21.1440775
+          ],
+          [
+            79.0783275,
+            21.1441138
+          ],
+          [
+            79.0783722,
+            21.1442711
+          ],
+          [
+            79.0783292,
+            21.1443736
+          ],
+          [
+            79.0782622,
+            21.1445863
+          ],
+          [
+            79.0783238,
+            21.1447389
+          ],
+          [
+            79.0786055,
+            21.1454918
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 738407609,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 165.3,
+        "node_count": 7,
+        "start_node_id": 6914281249,
+        "end_node_id": 6914448311,
+        "osm_node_ids": [
+          6914281249,
+          11402869991,
+          6914448315,
+          6914448314,
+          6914448313,
+          6914448312,
+          6914448311
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0808421,
+            21.1500573
+          ],
+          [
+            79.0809443,
+            21.150039
+          ],
+          [
+            79.0809945,
+            21.15003
+          ],
+          [
+            79.081234,
+            21.1499872
+          ],
+          [
+            79.0812843,
+            21.1499465
+          ],
+          [
+            79.0812893,
+            21.1499191
+          ],
+          [
+            79.0812997,
+            21.1498621
+          ],
+          [
+            79.0813333,
+            21.1496845
+          ],
+          [
+            79.0813225,
+            21.1494418
+          ],
+          [
+            79.0812957,
+            21.1493368
+          ],
+          [
+            79.081277,
+            21.1492767
+          ],
+          [
+            79.0811402,
+            21.1489815
+          ],
+          [
+            79.0810275,
+            21.1487739
+          ],
+          [
+            79.0809953,
+            21.1486413
+          ],
+          [
+            79.0809604,
+            21.1484762
+          ],
+          [
+            79.0809712,
+            21.1482936
+          ],
+          [
+            79.0810302,
+            21.148101
+          ],
+          [
+            79.0810919,
+            21.1479484
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 738438136,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 279.2,
+        "node_count": 18,
+        "start_node_id": 6914659971,
+        "end_node_id": 6914659958,
+        "osm_node_ids": [
+          6914659971,
+          7274237075,
+          11402804525,
+          6914659970,
+          6914659969,
+          6914659946,
+          6914659968,
+          6914659967,
+          6914659966,
+          6914659965,
+          6914659964,
+          6914659963,
+          6914659962,
+          6914659961,
+          6914659960,
+          6914659959,
+          6914659957,
+          6914659958
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783843,
+            21.1492808
+          ],
+          [
+            79.0787436,
+            21.1487564
+          ],
+          [
+            79.0788147,
+            21.1486789
+          ],
+          [
+            79.0788763,
+            21.1486041
+          ],
+          [
+            79.0788931,
+            21.1485675
+          ],
+          [
+            79.0788871,
+            21.1485338
+          ],
+          [
+            79.0788361,
+            21.1484825
+          ],
+          [
+            79.0782435,
+            21.1479766
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 774953628,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 189.99,
+        "node_count": 8,
+        "start_node_id": 12541510356,
+        "end_node_id": 7230013656,
+        "osm_node_ids": [
+          12541510356,
+          7230013661,
+          7230013660,
+          7230013659,
+          7230013655,
+          7230013658,
+          7230013657,
+          7230013656
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0844074,
+            21.1412064
+          ],
+          [
+            79.0843671,
+            21.1407765
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1009769120,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 47.78,
+        "node_count": 2,
+        "start_node_id": 9316831474,
+        "end_node_id": 9316831475,
+        "osm_node_ids": [
+          9316831474,
+          9316831475
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0842588,
+            21.1412268
+          ],
+          [
+            79.0842182,
+            21.1408694
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1009769121,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 39.8,
+        "node_count": 2,
+        "start_node_id": 9316831476,
+        "end_node_id": 9316831477,
+        "osm_node_ids": [
+          9316831476,
+          9316831477
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0841639,
+            21.1416776
+          ],
+          [
+            79.0843866,
+            21.1417567
+          ],
+          [
+            79.0845486,
+            21.1418011
+          ],
+          [
+            79.0845551,
+            21.1416497
+          ],
+          [
+            79.0845178,
+            21.1413229
+          ],
+          [
+            79.0841281,
+            21.1413457
+          ],
+          [
+            79.0841534,
+            21.1416284
+          ],
+          [
+            79.0841639,
+            21.1416776
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1010100132,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 172.95,
+        "node_count": 8,
+        "start_node_id": 9319862632,
+        "end_node_id": 9319862632,
+        "osm_node_ids": [
+          9319862632,
+          9319862639,
+          9319862633,
+          9319862634,
+          9319862636,
+          9319862637,
+          9319862638,
+          9319862632
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0841534,
+            21.1416284
+          ],
+          [
+            79.0840148,
+            21.1416951
+          ],
+          [
+            79.0839609,
+            21.1417756
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1010100133,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 26.71,
+        "node_count": 3,
+        "start_node_id": 9319862638,
+        "end_node_id": 7156023731,
+        "osm_node_ids": [
+          9319862638,
+          12086567775,
+          7156023731
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0843866,
+            21.1417567
+          ],
+          [
+            79.0843329,
+            21.1418864
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1010100134,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 15.41,
+        "node_count": 2,
+        "start_node_id": 9319862639,
+        "end_node_id": 9319862640,
+        "osm_node_ids": [
+          9319862639,
+          9319862640
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.084805,
+            21.1416543
+          ],
+          [
+            79.0845551,
+            21.1416497
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1010100135,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 25.96,
+        "node_count": 2,
+        "start_node_id": 9169431160,
+        "end_node_id": 9319862634,
+        "osm_node_ids": [
+          9169431160,
+          9319862634
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0858123,
+            21.1407536
+          ],
+          [
+            79.085969,
+            21.1407232
+          ],
+          [
+            79.0861995,
+            21.141321
+          ],
+          [
+            79.0862421,
+            21.1413626
+          ],
+          [
+            79.0863137,
+            21.1413842
+          ],
+          [
+            79.0871638,
+            21.1411187
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1010901704,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 194.27,
+        "node_count": 6,
+        "start_node_id": 9326457137,
+        "end_node_id": 9326457142,
+        "osm_node_ids": [
+          9326457137,
+          9326457138,
+          9326457139,
+          9326457140,
+          9326457141,
+          9326457142
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0769633,
+            21.1483873
+          ],
+          [
+            79.0771887,
+            21.148232
+          ],
+          [
+            79.0774313,
+            21.1480857
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1012950626,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 59.0,
+        "node_count": 3,
+        "start_node_id": 12536271104,
+        "end_node_id": 9345299532,
+        "osm_node_ids": [
+          12536271104,
+          9345299531,
+          9345299532
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.08734,
+            21.1532204
+          ],
+          [
+            79.0872734,
+            21.1531312
+          ],
+          [
+            79.0872395,
+            21.153084
+          ],
+          [
+            79.0869579,
+            21.1500161
+          ],
+          [
+            79.0869176,
+            21.1495769
+          ],
+          [
+            79.0870947,
+            21.1494418
+          ],
+          [
+            79.0871429,
+            21.1484662
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1012951903,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 539.94,
+        "node_count": 7,
+        "start_node_id": 9345324819,
+        "end_node_id": 9345324823,
+        "osm_node_ids": [
+          9345324819,
+          11104125746,
+          9345324820,
+          9345324824,
+          9345324821,
+          9345324822,
+          9345324823
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0869176,
+            21.1495769
+          ],
+          [
+            79.0867996,
+            21.1495069
+          ],
+          [
+            79.0862525,
+            21.1494668
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1012951905,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 71.5,
+        "node_count": 3,
+        "start_node_id": 9345324821,
+        "end_node_id": 9345324827,
+        "osm_node_ids": [
+          9345324821,
+          9345324826,
+          9345324827
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.080394,
+            21.1418774
+          ],
+          [
+            79.0802898,
+            21.1419365
+          ],
+          [
+            79.0801238,
+            21.142098
+          ],
+          [
+            79.0798784,
+            21.1423505
+          ],
+          [
+            79.0797052,
+            21.1425053
+          ],
+          [
+            79.0796312,
+            21.1425188
+          ],
+          [
+            79.0795843,
+            21.14248
+          ],
+          [
+            79.079494,
+            21.142438
+          ],
+          [
+            79.0793948,
+            21.1425255
+          ],
+          [
+            79.079144,
+            21.1427743
+          ],
+          [
+            79.0791411,
+            21.1428011
+          ],
+          [
+            79.0791452,
+            21.1428327
+          ],
+          [
+            79.0792756,
+            21.1429865
+          ],
+          [
+            79.0793081,
+            21.1430011
+          ],
+          [
+            79.07946,
+            21.1429921
+          ],
+          [
+            79.0794917,
+            21.1429819
+          ],
+          [
+            79.0797119,
+            21.1427588
+          ],
+          [
+            79.0797206,
+            21.1427356
+          ],
+          [
+            79.0797147,
+            21.142709
+          ],
+          [
+            79.079668,
+            21.1426151
+          ],
+          [
+            79.0800624,
+            21.1422461
+          ],
+          [
+            79.0803096,
+            21.1419769
+          ],
+          [
+            79.0804097,
+            21.1419287
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1016623626,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 388.07,
+        "node_count": 23,
+        "start_node_id": 9376858623,
+        "end_node_id": 9376858640,
+        "osm_node_ids": [
+          9376858623,
+          9376858624,
+          9376858625,
+          9376858626,
+          9376858627,
+          9376858628,
+          9376858629,
+          9376858630,
+          9376858631,
+          9376858632,
+          9376858633,
+          9376858634,
+          9376858641,
+          12086566269,
+          12086566270,
+          9376858635,
+          9376858636,
+          12086566271,
+          12086566272,
+          9376858637,
+          9376858638,
+          9376858639,
+          9376858640
+        ],
+        "oneway": "yes",
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service",
+          "oneway": "yes"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.079668,
+            21.1426151
+          ],
+          [
+            79.0796312,
+            21.1425188
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1016623627,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 11.33,
+        "node_count": 2,
+        "start_node_id": 9376858637,
+        "end_node_id": 9376858628,
+        "osm_node_ids": [
+          9376858637,
+          9376858628
+        ],
+        "oneway": "no",
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service",
+          "oneway": "no"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.075811,
+            21.1468317
+          ],
+          [
+            79.0760254,
+            21.1466232
+          ],
+          [
+            79.0762531,
+            21.1465929
+          ],
+          [
+            79.076684,
+            21.1465891
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1124971443,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 100.72,
+        "node_count": 4,
+        "start_node_id": 10287500320,
+        "end_node_id": 10287500323,
+        "osm_node_ids": [
+          10287500320,
+          10287500321,
+          10287500322,
+          10287500323
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0904449,
+            21.1449296
+          ],
+          [
+            79.0904821,
+            21.1450946
+          ],
+          [
+            79.0905089,
+            21.1451847
+          ],
+          [
+            79.090584,
+            21.145218
+          ],
+          [
+            79.0907966,
+            21.1452095
+          ],
+          [
+            79.0911223,
+            21.1451963
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1200748779,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 93.62,
+        "node_count": 6,
+        "start_node_id": 4941998072,
+        "end_node_id": 11133425028,
+        "osm_node_ids": [
+          4941998072,
+          11133425025,
+          11133425026,
+          11133425027,
+          11133425030,
+          11133425028
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0908908,
+            21.145625
+          ],
+          [
+            79.0907966,
+            21.1452095
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1200748780,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 47.03,
+        "node_count": 2,
+        "start_node_id": 11133425029,
+        "end_node_id": 11133425030,
+        "osm_node_ids": [
+          11133425029,
+          11133425030
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.075814,
+            21.1475674
+          ],
+          [
+            79.0760531,
+            21.147727
+          ],
+          [
+            79.0761072,
+            21.1477806
+          ],
+          [
+            79.0761184,
+            21.1477675
+          ],
+          [
+            79.0761199,
+            21.1476098
+          ],
+          [
+            79.0760857,
+            21.1475811
+          ],
+          [
+            79.075814,
+            21.1475674
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1226065224,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 91.0,
+        "node_count": 7,
+        "start_node_id": 10287500319,
+        "end_node_id": 10287500319,
+        "osm_node_ids": [
+          10287500319,
+          11369979167,
+          11369979168,
+          11370000469,
+          11370000470,
+          11370000471,
+          10287500319
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0758092,
+            21.1399751
+          ],
+          [
+            79.0758302,
+            21.1399223
+          ],
+          [
+            79.0760929,
+            21.1392602
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1229605103,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 84.46,
+        "node_count": 3,
+        "start_node_id": 11402541960,
+        "end_node_id": 11402541961,
+        "osm_node_ids": [
+          11402541960,
+          11402541962,
+          11402541961
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0796113,
+            21.1447539
+          ],
+          [
+            79.0797651,
+            21.1451133
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1229638808,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 42.88,
+        "node_count": 2,
+        "start_node_id": 6904516207,
+        "end_node_id": 11402844295,
+        "osm_node_ids": [
+          6904516207,
+          11402844295
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0906398,
+            21.1442209
+          ],
+          [
+            79.0907049,
+            21.1441884
+          ],
+          [
+            79.0907743,
+            21.1441579
+          ],
+          [
+            79.090864,
+            21.1441459
+          ],
+          [
+            79.0909427,
+            21.1441308
+          ],
+          [
+            79.0910124,
+            21.1441134
+          ],
+          [
+            79.0911073,
+            21.1440991
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1283838518,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 50.85,
+        "node_count": 7,
+        "start_node_id": 11911590949,
+        "end_node_id": 11911577425,
+        "osm_node_ids": [
+          11911590949,
+          11911791982,
+          11911577423,
+          11911791980,
+          11911577424,
+          11911791981,
+          11911577425
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0812411,
+            21.1383637
+          ],
+          [
+            79.0812208,
+            21.138295
+          ],
+          [
+            79.081141,
+            21.1380245
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1304965428,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 38.97,
+        "node_count": 3,
+        "start_node_id": 12086521520,
+        "end_node_id": 12086521521,
+        "osm_node_ids": [
+          12086521520,
+          12086521522,
+          12086521521
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0836506,
+            21.141337
+          ],
+          [
+            79.0836099,
+            21.1410085
+          ],
+          [
+            79.0835808,
+            21.1407733
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1304967909,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 62.83,
+        "node_count": 3,
+        "start_node_id": 12086567772,
+        "end_node_id": 12086567773,
+        "osm_node_ids": [
+          12086567772,
+          12086567774,
+          12086567773
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0838216,
+            21.1409805
+          ],
+          [
+            79.0836099,
+            21.1410085
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1304967910,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 22.21,
+        "node_count": 2,
+        "start_node_id": 12086567771,
+        "end_node_id": 12086567774,
+        "osm_node_ids": [
+          12086567771,
+          12086567774
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.089911,
+            21.148359
+          ],
+          [
+            79.0897347,
+            21.1483806
+          ],
+          [
+            79.0897524,
+            21.1494296
+          ],
+          [
+            79.0896066,
+            21.1496207
+          ],
+          [
+            79.0897172,
+            21.1504125
+          ],
+          [
+            79.0897541,
+            21.1504084
+          ],
+          [
+            79.0900618,
+            21.1503671
+          ],
+          [
+            79.0902034,
+            21.1503395
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1318938948,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 300.23,
+        "node_count": 8,
+        "start_node_id": 12206413450,
+        "end_node_id": 7229895252,
+        "osm_node_ids": [
+          12206413450,
+          12206413451,
+          12206413452,
+          12211636276,
+          12211636277,
+          12206413454,
+          6911191525,
+          7229895252
+        ],
+        "oneway": "no",
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": "asphalt",
+        "access": null,
+        "osm_tags": {
+          "highway": "service",
+          "oneway": "no",
+          "surface": "asphalt",
+          "service": "drive-through"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0791981,
+            21.1438642
+          ],
+          [
+            79.0791812,
+            21.1437877
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1354632762,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 8.65,
+        "node_count": 2,
+        "start_node_id": 2252745304,
+        "end_node_id": 12536187079,
+        "osm_node_ids": [
+          2252745304,
+          12536187079
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0782653,
+            21.1494386
+          ],
+          [
+            79.078338,
+            21.1493488
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1354642063,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 12.48,
+        "node_count": 2,
+        "start_node_id": 7230013663,
+        "end_node_id": 7230013662,
+        "osm_node_ids": [
+          7230013663,
+          7230013662
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783743,
+            21.1493063
+          ],
+          [
+            79.0783788,
+            21.1493012
+          ],
+          [
+            79.078388,
+            21.1492898
+          ],
+          [
+            79.0783889,
+            21.149287
+          ],
+          [
+            79.0783878,
+            21.149284
+          ],
+          [
+            79.0783843,
+            21.1492808
+          ],
+          [
+            79.0783806,
+            21.1492784
+          ],
+          [
+            79.0783771,
+            21.1492773
+          ],
+          [
+            79.0783737,
+            21.1492779
+          ],
+          [
+            79.0783637,
+            21.1492879
+          ],
+          [
+            79.0783579,
+            21.1492936
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1355145643,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 7.1,
+        "node_count": 11,
+        "start_node_id": 12541510364,
+        "end_node_id": 12541510363,
+        "osm_node_ids": [
+          12541510364,
+          12536271110,
+          12541510357,
+          12541510367,
+          12541510358,
+          12541510356,
+          12541510359,
+          12541510366,
+          12541510360,
+          12541510362,
+          12541510363
+        ],
+        "oneway": "yes",
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "oneway": "yes",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783194,
+            21.1493337
+          ],
+          [
+            79.0782417,
+            21.1494203
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1355145644,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 12.53,
+        "node_count": 2,
+        "start_node_id": 12541510361,
+        "end_node_id": 12541510365,
+        "osm_node_ids": [
+          12541510361,
+          12541510365
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.078338,
+            21.1493488
+          ],
+          [
+            79.0783743,
+            21.1493063
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1355145645,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 6.03,
+        "node_count": 2,
+        "start_node_id": 7230013662,
+        "end_node_id": 12541510364,
+        "osm_node_ids": [
+          7230013662,
+          12541510364
+        ],
+        "oneway": "yes",
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service",
+          "oneway": "yes"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0783579,
+            21.1492936
+          ],
+          [
+            79.0783194,
+            21.1493337
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1355145646,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 5.98,
+        "node_count": 2,
+        "start_node_id": 12541510363,
+        "end_node_id": 12541510361,
+        "osm_node_ids": [
+          12541510363,
+          12541510361
+        ],
+        "oneway": "yes",
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service",
+          "oneway": "yes"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0796446,
+            21.1413808
+          ],
+          [
+            79.0798736,
+            21.1414466
+          ],
+          [
+            79.0799805,
+            21.1415104
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1365455067,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 38.04,
+        "node_count": 3,
+        "start_node_id": 12644673878,
+        "end_node_id": 12644673880,
+        "osm_node_ids": [
+          12644673878,
+          12644673879,
+          12644673880
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0798875,
+            21.1414047
+          ],
+          [
+            79.0799071,
+            21.1413031
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1365455068,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 11.43,
+        "node_count": 2,
+        "start_node_id": 12644673881,
+        "end_node_id": 12644673882,
+        "osm_node_ids": [
+          12644673881,
+          12644673882
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": null,
+        "osm_tags": {
+          "highway": "service"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            79.0798736,
+            21.1414466
+          ],
+          [
+            79.0798875,
+            21.1414047
+          ]
+        ]
+      },
+      "properties": {
+        "osm_id": 1365455069,
+        "osm_type": "way",
+        "road_name": null,
+        "has_name": false,
+        "road_type": "service",
+        "extraction_bucket": "service_review",
+        "review_required": true,
+        "parking_status": "needs_field_verification",
+        "verification_status": "unverified",
+        "length_meters": 4.86,
+        "node_count": 2,
+        "start_node_id": 12644673879,
+        "end_node_id": 12644673881,
+        "osm_node_ids": [
+          12644673879,
+          12644673881
+        ],
+        "oneway": null,
+        "bridge": null,
+        "tunnel": null,
+        "layer": null,
+        "width": null,
+        "surface": null,
+        "access": "private",
+        "osm_tags": {
+          "highway": "service",
+          "access": "private"
+        },
+        "source": "OpenStreetMap / Overpass API",
+        "extracted_at": "2026-12-17T06:08:13.469857+00:00"
+      }
+    }
+  ]
+}

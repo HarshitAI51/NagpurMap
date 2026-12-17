@@ -1,0 +1,29 @@
+{
+  "generated_at": "2026-12-17T06:25:25.965033+00:00",
+  "summary": {
+    "total_segments": 282,
+    "total_clusters": 30,
+    "mean_suitability_score": 70.9,
+    "status_counts": {
+      "Candidate for field inspection": 222,
+      "Rejected": 39,
+      "Needs more information": 17,
+      "Restricted": 4
+    },
+    "map_state_counts": {
+      "yellow": 222,
+      "red": 43,
+      "grey": 17
+    }
+  },
+  "missing_data_summary": {
+    "width": 282,
+    "lanes": 278,
+    "access": 278,
+    "sidewalk_or_footpath": 282,
+    "osm_parking_tags": 282,
+    "surface": 277,
+    "building_entrances": 282,
+    "emergency_access": 282
+  }
+}

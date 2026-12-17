@@ -1,0 +1,16 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Environment & IDE
+.env
+.vscode/
+.idea/
+
+# Optional local raw cache (keep processed datasets or regenerate)
+data/raw/*.json
