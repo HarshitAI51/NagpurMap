@@ -49,6 +49,7 @@
     verifyRestrictions: document.getElementById("verify-restrictions"),
     verifySource: document.getElementById("verify-source"),
     verifyDate: document.getElementById("verify-date"),
+    verifyEvidence: document.getElementById("verify-evidence"),
     verifyNotes: document.getElementById("verify-notes"),
     verifyFeedback: document.getElementById("verify-feedback"),
   };
@@ -249,6 +250,7 @@
     els.verifyRestrictions.value = props.restrictions || "";
     els.verifySource.value = props.verification_source || "";
     els.verifyDate.value = props.verification_date || new Date().toISOString().slice(0, 10);
+    els.verifyEvidence.value = props.verification_evidence || "";
     els.verifyNotes.value = props.verification_notes || "";
     els.verifyFeedback.textContent = "";
   }
@@ -496,19 +498,43 @@
   els.verifyForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!state.selectedSegmentId) return;
+    const statusVal = els.verifyStatus.value;
+    const permVal = els.verifyPermission.checked;
+    const capRaw = els.verifyCapacity.value.trim();
+    const capVal = capRaw === "" ? null : Number(capRaw);
+    const sourceVal = els.verifySource.value.trim();
+
+    if (!sourceVal) {
+      els.verifyFeedback.style.color = "#dc2626";
+      els.verifyFeedback.textContent = "Verification source is required.";
+      return;
+    }
+    if (statusVal === "Legally verified") {
+      if (!permVal) {
+        els.verifyFeedback.style.color = "#dc2626";
+        els.verifyFeedback.textContent = "Check 'Legal parking permitted' before marking Legally verified.";
+        return;
+      }
+      if (capVal === null || Number.isNaN(capVal) || capVal <= 0) {
+        els.verifyFeedback.style.color = "#dc2626";
+        els.verifyFeedback.textContent = "Verified capacity > 0 is required for Legally verified segments.";
+        return;
+      }
+    }
+
     const vehicles = els.verifyVehicles.value
       .split(",")
       .map((s) => s.trim())
       .filter(Boolean);
-    const capRaw = els.verifyCapacity.value.trim();
     const payload = {
-      suitability_status: els.verifyStatus.value,
-      legal_parking_permission: els.verifyPermission.checked,
+      suitability_status: statusVal,
+      legal_parking_permission: permVal,
       vehicle_types_permitted: vehicles,
-      verified_capacity: capRaw === "" ? null : Number(capRaw),
+      verified_capacity: capVal,
       restrictions: els.verifyRestrictions.value.trim() || null,
-      verification_source: els.verifySource.value.trim(),
+      verification_source: sourceVal,
       verification_date: els.verifyDate.value || null,
+      evidence: els.verifyEvidence.value.trim() || null,
       notes: els.verifyNotes.value.trim() || null,
     };
 
@@ -522,13 +548,30 @@
       if (!resp.ok) {
         throw new Error(body.detail || "Failed to save verification");
       }
-      const refreshed = await fetch("/api/suitability/segments");
-      if (refreshed.ok) {
-        state.segments = await refreshed.json();
+
+      const [segResp, sumResp] = await Promise.all([
+        fetch("/api/suitability/segments"),
+        fetch("/api/suitability/summary"),
+      ]);
+      if (segResp.ok) {
+        state.segments = await segResp.json();
         map.getSource("segments-src").setData(state.segments);
+        const updatedFeat = state.segments.features.find(
+          (f) => f.properties.segment_id === state.selectedSegmentId
+        );
+        if (updatedFeat) {
+          const coords = updatedFeat.geometry.coordinates;
+          const mid = coords[Math.floor(coords.length / 2)];
+          await showSegmentPopup(updatedFeat, mid);
+        }
       }
+      const suitSummary = sumResp.ok ? await sumResp.json() : null;
+      const verifiedTotal = suitSummary?.status_counts?.["Legally verified"] ?? "";
       els.verifyFeedback.style.color = "#16a34a";
-      els.verifyFeedback.textContent = `Saved (${body.map_color_state.toUpperCase()})`;
+      els.verifyFeedback.textContent =
+        verifiedTotal !== ""
+          ? `Saved (${body.map_color_state.toUpperCase()} · ${verifiedTotal} verified)`
+          : `Saved (${body.map_color_state.toUpperCase()})`;
     } catch (err) {
       els.verifyFeedback.style.color = "#dc2626";
       els.verifyFeedback.textContent = err instanceof Error ? err.message : "Error saving";

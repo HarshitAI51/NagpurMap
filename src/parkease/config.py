@@ -2,8 +2,15 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from pydantic import BaseModel, Field, model_validator
+
+
+def get_database_url() -> str | None:
+    """Return configured PostgreSQL/PostGIS URL from PARKEASE_DATABASE_URL, or None."""
+    val = os.getenv("PARKEASE_DATABASE_URL", "").strip()
+    return val or None
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

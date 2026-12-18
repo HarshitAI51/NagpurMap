@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 
 SessionStatus = Literal["active", "departed", "expired", "stale_review"]
 ConfirmationSource = Literal["driver_app", "driver_geofence_confirmed", "attendant", "shopkeeper"]
-ReportSource = Literal["shopkeeper", "attendant", "cctv_authorized", "driver_app"]
+ReportSource = Literal["shopkeeper", "attendant", "cctv_authorized", "driver_app", "gps_evidence"]
 AvailabilityState = Literal["available", "full", "uncertain", "unverified"]
 FreshnessState = Literal["fresh", "stale", "unavailable"]
 

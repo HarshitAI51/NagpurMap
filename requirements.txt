@@ -12,5 +12,10 @@ fastapi>=0.115.0
 uvicorn>=0.32.0
 httpx>=0.27.0
 
+# Phase 10 PostgreSQL + PostGIS
+sqlalchemy>=2.0.0
+psycopg[binary]>=3.2.0
+geoalchemy2>=0.15.0
+
 # Testing
 pytest>=8.0.0

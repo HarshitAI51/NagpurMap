@@ -7,7 +7,7 @@ import threading
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 from parkease.config import PROCESSED_DATA_DIR
 from parkease.occupancy.models import (
@@ -20,7 +20,10 @@ from parkease.occupancy.models import (
     SegmentAvailability,
     utc_now,
 )
-from parkease.suitability.verification_store import VerificationRecord, VerificationStore
+from parkease.suitability.verification_store import VerificationRecord
+
+if TYPE_CHECKING:
+    from parkease.db.repositories import OccupancyRepository, VerificationRepository
 
 AVAILABILITY_COLORS: dict[AvailabilityState, str] = {
     "available": "#16a34a",   # Green
@@ -55,25 +58,33 @@ class OccupancyCoordinator:
 
     def __init__(
         self,
-        verification_store: VerificationStore | None = None,
+        verification_store: VerificationRepository | None = None,
         state_path: Path = PROCESSED_DATA_DIR / "sitabuldi_occupancy_state.json",
         session_stale_minutes: int = 240,
         session_expire_minutes: int = 480,
         report_fresh_minutes: int = 30,
         conflict_threshold_vehicles: int = 2,
+        repository: OccupancyRepository | None = None,
     ) -> None:
-        self.verification_store = verification_store or VerificationStore()
+        if verification_store is None:
+            from parkease.suitability.verification_store import VerificationStore
+
+            verification_store = VerificationStore()
+        self.verification_store = verification_store
         self.state_path = Path(state_path)
         self.session_stale_minutes = session_stale_minutes
         self.session_expire_minutes = session_expire_minutes
         self.report_fresh_minutes = report_fresh_minutes
         self.conflict_threshold_vehicles = conflict_threshold_vehicles
+        self._repo = repository
         self._lock = threading.RLock()
 
         self._sessions: dict[str, ParkingSession] = {}
         self._observations: dict[str, list[PartnerObservation]] = {}
+        self._seen_obs_keys: set[str] = set()
         self._audit_log: list[AuditEvent] = []
-        self._load_state()
+        if self._repo is None:
+            self._load_state()
 
     def _load_state(self) -> None:
         if not self.state_path.exists():
@@ -87,9 +98,12 @@ class OccupancyCoordinator:
             seg_id: [PartnerObservation(**obs) for obs in obs_list]
             for seg_id, obs_list in raw.get("observations", {}).items()
         }
+        self._seen_obs_keys = set(raw.get("seen_obs_keys", []))
         self._audit_log = [AuditEvent(**ev) for ev in raw.get("audit_log", [])]
 
     def _save_state(self) -> None:
+        if self._repo is not None:
+            return
         self.state_path.parent.mkdir(parents=True, exist_ok=True)
         payload = {
             "updated_at": utc_now().isoformat(),
@@ -98,6 +112,7 @@ class OccupancyCoordinator:
                 seg_id: [o.model_dump(mode="json") for o in obs_list]
                 for seg_id, obs_list in self._observations.items()
             },
+            "seen_obs_keys": sorted(self._seen_obs_keys),
             "audit_log": [e.model_dump(mode="json") for e in self._audit_log[-1000:]],
         }
         self.state_path.write_text(
@@ -113,16 +128,61 @@ class OccupancyCoordinator:
         details: dict[str, Any] | None = None,
         timestamp: datetime | None = None,
     ) -> None:
-        self._audit_log.append(
-            AuditEvent(
-                event_id=f"evt_{uuid.uuid4().hex[:10]}",
-                segment_id=segment_id,
-                event_type=event_type,
-                source=source,
-                timestamp=timestamp or utc_now(),
-                details=details or {},
-            )
+        ev = AuditEvent(
+            event_id=f"evt_{uuid.uuid4().hex[:10]}",
+            segment_id=segment_id,
+            event_type=event_type,
+            source=source,
+            timestamp=timestamp or utc_now(),
+            details=details or {},
         )
+        if self._repo is not None:
+            self._repo.append_audit_event(ev)
+        else:
+            self._audit_log.append(ev)
+
+    def get_active_sessions(self, segment_id: str) -> list[ParkingSession]:
+        """Return active driver-confirmed parking sessions for a segment."""
+        with self._lock:
+            if self._repo is not None:
+                return self._repo.get_active_sessions(segment_id)
+            return [
+                s
+                for s in self._sessions.values()
+                if s.segment_id == segment_id and s.session_status == "active"
+            ]
+
+    def get_stale_sessions(self, segment_id: str) -> list[ParkingSession]:
+        """Return stale_review parking sessions for a segment."""
+        with self._lock:
+            if self._repo is not None:
+                return self._repo.get_stale_sessions(segment_id)
+            return [
+                s
+                for s in self._sessions.values()
+                if s.segment_id == segment_id and s.session_status == "stale_review"
+            ]
+
+    def get_observations(
+        self,
+        segment_id: str,
+        source: str | None = None,
+    ) -> list[PartnerObservation]:
+        """Return occupancy observations for a segment, optionally filtered by source."""
+        with self._lock:
+            if self._repo is not None:
+                return self._repo.get_observations(segment_id, source=source)
+            obs = list(self._observations.get(segment_id, []))
+            if source is not None:
+                return [o for o in obs if o.source == source]
+            return obs
+
+    def has_observation_key(self, idempotency_key: str) -> bool:
+        """Check whether an observation idempotency_key has already been recorded."""
+        with self._lock:
+            if self._repo is not None:
+                return self._repo.has_observation_key(idempotency_key)
+            return idempotency_key in self._seen_obs_keys
 
     def check_eligibility(self, segment_id: str) -> VerificationRecord:
         """Verify segment has legal_parking_permission=True and verified_capacity > 0."""
@@ -152,6 +212,47 @@ class OccupancyCoordinator:
             ver = self.check_eligibility(segment_id)
             capacity = int(ver.verified_capacity or 0)
             now = parked_at or utc_now()
+
+            session = ParkingSession(
+                session_id=f"sess_{uuid.uuid4().hex[:10]}",
+                segment_id=segment_id,
+                user_id=user_id,
+                vehicle_type=vehicle_type,
+                parked_at=now,
+                session_status="active",
+                confirmation_source=confirmation_source,
+                idempotency_key=idempotency_key,
+            )
+
+            if self._repo is not None:
+                try:
+                    created = self._repo.create_session_atomic(session, capacity)
+                except DuplicateEventError:
+                    self._record_audit(
+                        segment_id,
+                        "duplicate_rejected",
+                        confirmation_source,
+                        {"idempotency_key": idempotency_key, "user_id": user_id},
+                        now,
+                    )
+                    raise
+                except CapacityExceededError:
+                    self._record_audit(
+                        segment_id,
+                        "capacity_rejected",
+                        confirmation_source,
+                        {"verified_capacity": capacity},
+                        now,
+                    )
+                    raise
+                self._record_audit(
+                    segment_id,
+                    "session_started",
+                    confirmation_source,
+                    {"session_id": created.session_id, "vehicle_type": vehicle_type},
+                    now,
+                )
+                return created
 
             # Duplicate prevention via idempotency key or existing active session for user+segment
             for existing in self._sessions.values():
@@ -202,16 +303,6 @@ class OccupancyCoordinator:
                     f"Segment {segment_id!r} is at verified capacity ({capacity})."
                 )
 
-            session = ParkingSession(
-                session_id=f"sess_{uuid.uuid4().hex[:10]}",
-                segment_id=segment_id,
-                user_id=user_id,
-                vehicle_type=vehicle_type,
-                parked_at=now,
-                session_status="active",
-                confirmation_source=confirmation_source,
-                idempotency_key=idempotency_key,
-            )
             self._sessions[session.session_id] = session
             self._record_audit(
                 segment_id,
@@ -230,6 +321,18 @@ class OccupancyCoordinator:
     ) -> ParkingSession:
         """Confirm driver departure and free capacity."""
         with self._lock:
+            now = departed_at or utc_now()
+            if self._repo is not None:
+                session = self._repo.depart_session(session_id, now)
+                self._record_audit(
+                    session.segment_id,
+                    "session_departed",
+                    session.confirmation_source,
+                    {"session_id": session_id},
+                    now,
+                )
+                return session
+
             session = self._sessions.get(session_id)
             if session is None:
                 raise KeyError(f"Session not found: {session_id}")
@@ -260,6 +363,12 @@ class OccupancyCoordinator:
         """Mark old active sessions as stale_review or expired."""
         with self._lock:
             ref = now or utc_now()
+            if self._repo is not None:
+                return self._repo.expire_stale_sessions(
+                    now=ref,
+                    stale_minutes=self.session_stale_minutes,
+                    expire_minutes=self.session_expire_minutes,
+                )
             changed = 0
             stale_delta = timedelta(minutes=self.session_stale_minutes)
             expire_delta = timedelta(minutes=self.session_expire_minutes)
@@ -302,8 +411,9 @@ class OccupancyCoordinator:
         reporter_id: str,
         observed_at: datetime | None = None,
         notes: str | None = None,
+        idempotency_key: str | None = None,
     ) -> PartnerObservation:
-        """Record an occupancy observation from shopkeeper, attendant, or authorized CCTV."""
+        """Record an occupancy observation from shopkeeper, attendant, GPS, or authorized CCTV."""
         with self._lock:
             ver = self.check_eligibility(segment_id)
             capacity = int(ver.verified_capacity or 0)
@@ -320,7 +430,12 @@ class OccupancyCoordinator:
                 reporter_id=reporter_id,
                 notes=notes,
             )
-            self._observations.setdefault(segment_id, []).append(obs)
+            if self._repo is not None:
+                self._repo.add_observation(obs, idempotency_key=idempotency_key)
+            else:
+                if idempotency_key:
+                    self._seen_obs_keys.add(idempotency_key)
+                self._observations.setdefault(segment_id, []).append(obs)
             self._record_audit(
                 segment_id,
                 "partner_report",
@@ -360,19 +475,11 @@ class OccupancyCoordinator:
             self.expire_stale_sessions(now=ref)
             capacity = int(ver.verified_capacity or 0)
 
-            active_sessions = [
-                s
-                for s in self._sessions.values()
-                if s.segment_id == segment_id and s.session_status == "active"
-            ]
-            stale_sessions = [
-                s
-                for s in self._sessions.values()
-                if s.segment_id == segment_id and s.session_status == "stale_review"
-            ]
+            active_sessions = self.get_active_sessions(segment_id)
+            stale_sessions = self.get_stale_sessions(segment_id)
             active_count = min(capacity, len(active_sessions))
 
-            all_obs = self._observations.get(segment_id, [])
+            all_obs = self.get_observations(segment_id)
             fresh_cutoff = ref - timedelta(minutes=self.report_fresh_minutes)
             fresh_obs = [o for o in all_obs if o.observed_at >= fresh_cutoff]
 
@@ -531,6 +638,8 @@ class OccupancyCoordinator:
 
     def get_audit_log(self, segment_id: str | None = None) -> list[AuditEvent]:
         with self._lock:
+            if self._repo is not None:
+                return self._repo.get_audit_events(segment_id=segment_id)
             if segment_id is None:
                 return list(self._audit_log)
             return [e for e in self._audit_log if e.segment_id == segment_id]
