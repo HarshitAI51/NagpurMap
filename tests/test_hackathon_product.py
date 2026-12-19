@@ -15,18 +15,20 @@ def test_home_landing_page_and_design_tokens_served() -> None:
 
     home_resp = client.get("/home")
     assert home_resp.status_code == 200
-    assert "Parking should be easier." in home_resp.text
-    assert "DEMO MODE — SIMULATED PARKING DATA" in home_resp.text
+    assert "Parking made simpler. Cities move smarter." in home_resp.text
+    assert "SMARTER ROADSIDE PARKING" in home_resp.text
+    assert "DEMO — SIMULATED PARKING DATA" in home_resp.text
     assert "30" in home_resp.text
     assert "282" in home_resp.text
-
-    tokens_resp = client.get("/design-static/tokens.css")
-    assert tokens_resp.status_code == 200
-    assert "#245B4A" in tokens_resp.text
-    assert "#F7F8F6" in tokens_resp.text
+    assert "275" in home_resp.text
 
     assert client.get("/home-static/styles.css").status_code == 200
     assert client.get("/home-static/home.js").status_code == 200
+    assert client.get("/home-static/assets/driver-preview.jpg").status_code == 200
+    assert client.get("/home-static/assets/admin-preview.jpg").status_code == 200
+
+    tokens_resp = client.get("/design-static/tokens.css")
+    assert tokens_resp.status_code == 200
 
 
 def test_driver_and_admin_pages_serve_redesigned_assets() -> None:

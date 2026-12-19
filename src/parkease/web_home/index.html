@@ -3,21 +3,24 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParkEase — Smart Side-Lane Parking Discovery</title>
+  <title>ParkEase — Parking Made Simpler. Cities Move Smarter.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/design-static/tokens.css" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="/home-static/styles.css" />
 </head>
 <body>
+  <!-- Navigation Bar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="/home" class="brand-lockup">
+      <a href="/home" class="brand-lockup" aria-label="ParkEase Home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4.42-3.58-8-8-8z" fill="#245B4A"/>
-            <path d="M9.75 13.5V7.5h2.6c1.38 0 2.25.78 2.25 1.98 0 1.2-.87 1.98-2.25 1.98h-1.25v2.04H9.75zm1.35-3.22h1.1c.64 0 1.03-.31 1.03-.8 0-.5-.39-.8-1.03-.8h-1.1v1.6z" fill="#FFFFFF"/>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <rect width="24" height="24" rx="7" fill="#003D25" />
+            <path d="M8.5 17V7h4.2c2.1 0 3.4 1.15 3.4 3.05 0 1.9-1.3 3.05-3.4 3.05h-2.15V17H8.5zm2.05-5.6h1.95c.98 0 1.55-.48 1.55-1.35 0-.86-.57-1.35-1.55-1.35h-1.95v2.7z" fill="#C8FF36" />
           </svg>
         </span>
         <span class="brand-name">ParkEase</span>
@@ -27,207 +30,295 @@
         <a href="/home">Home</a>
         <a href="/driver">Discover Parking</a>
         <a href="#how-it-works">How It Works</a>
-        <a href="#about">About</a>
+        <a href="#why-parkease">About</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="/" class="pe-btn pe-btn-secondary">Admin Login</a>
-        <a href="/driver" class="pe-btn pe-btn-primary">Open ParkEase</a>
+        <a href="/" class="btn btn-ghost">Login</a>
+        <a href="/driver" class="btn btn-lime">Open ParkEase</a>
       </div>
     </div>
   </header>
 
   <main>
-    <section class="hero">
-      <div class="container">
-        <div class="hero-card">
-          <div class="hero-map-bg" aria-hidden="true">
-            <svg viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice">
-              <g stroke="#DCE3DF" stroke-width="1.5" fill="none">
-                <path d="M-40 120 L380 80 L760 150 L1240 90"/>
-                <path d="M-20 260 L340 210 L680 280 L1220 230"/>
-                <path d="M0 410 L420 350 L820 430 L1240 370"/>
-                <path d="M180 -20 L240 580"/>
-                <path d="M460 -20 L510 580"/>
-                <path d="M780 -20 L730 580"/>
-                <path d="M1020 -20 L980 580"/>
-                <circle cx="510" cy="245" r="95" stroke="#E5EFEB" stroke-width="18"/>
-              </g>
-            </svg>
-            <span class="map-dot dot-1" title="Candidate Cluster"></span>
-            <span class="map-dot dot-2" title="Candidate Cluster"></span>
-            <span class="map-dot dot-3" title="Candidate Cluster"></span>
+    <!-- Deep Forest-Green Hero -->
+    <section class="hero-band">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="lime-pill">SMARTER ROADSIDE PARKING</span>
+          <h1 class="hero-title">Parking made simpler. Cities move smarter.</h1>
+          <p class="hero-subtitle">
+            Discover smarter roadside parking, reduce unnecessary driving, and make better use of available urban space.
+          </p>
+          <div class="hero-cta-row">
+            <a href="/driver" class="btn btn-lime btn-lg">Discover Parking</a>
+            <a href="#how-it-works" class="btn btn-outline-light btn-lg">How It Works</a>
           </div>
+          <p class="hero-pilot-note">
+            Pilot locality: <strong>Sitabuldi, Nagpur</strong> · Roadside suitability &amp; field verification platform
+          </p>
+        </div>
 
-          <div class="hero-content">
-            <div class="hero-pill">
-              <span class="pill-dot"></span>
-              <span>Pilot Locality: Sitabuldi, Nagpur</span>
-            </div>
-            <h1 class="hero-title">Parking should be easier.</h1>
-            <p class="hero-subtitle">
-              Discover smarter roadside parking, reduce unnecessary driving, and make better use of available urban space.
-            </p>
-            <div class="hero-cta-row">
-              <a href="/driver" class="pe-btn pe-btn-primary pe-btn-lg">Find Parking</a>
-              <a href="#how-it-works" class="pe-btn pe-btn-secondary pe-btn-lg">How It Works</a>
-            </div>
-          </div>
-
-          <div class="floating-demo-card" aria-label="Sample Demo Discovery Card">
-            <div class="pe-demo-banner">DEMO MODE — SIMULATED PARKING DATA</div>
-            <div class="demo-card-body">
-              <div class="demo-card-top">
-                <span class="demo-badge-ok">DEMO · LEGALLY VERIFIED</span>
-                <span class="demo-dist">140 m away</span>
+        <div class="hero-mockup">
+          <div class="mockup-frame">
+            <div class="mockup-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
               </div>
-              <h3 class="demo-road-title">Demo Road A — Abhyankar Side Lane</h3>
-              <p class="demo-road-sub">Sitabuldi, Nagpur · 75 m local residential curb</p>
-              <div class="demo-stats-row">
-                <div>
-                  <span class="demo-stat-label">Verified Capacity</span>
-                  <span class="demo-stat-val">4 spaces</span>
-                </div>
-                <div>
-                  <span class="demo-stat-label">Status</span>
-                  <span class="demo-stat-val ok">DEMO Available</span>
-                </div>
-              </div>
-              <a href="/driver?demo=1" class="pe-btn pe-btn-primary demo-card-btn">
-                Try Interactive Demo
-              </a>
+              <span class="chrome-url">parkease / driver · Sitabuldi Pilot</span>
+              <span class="demo-chip">DEMO — SIMULATED PARKING DATA</span>
             </div>
+            <img
+              src="/home-static/assets/driver-preview.jpg"
+              alt="ParkEase Driver Google Maps discovery interface showing Sitabuldi road segments, verification status, and simulated parking availability"
+              class="mockup-img"
+            />
           </div>
         </div>
       </div>
     </section>
 
-    <section class="metrics-section" aria-label="Sitabuldi Geospatial Metrics">
-      <div class="container metrics-grid">
-        <div class="metric-item">
-          <div class="metric-num" id="metric-clusters">30</div>
-          <div class="metric-label">Road clusters mapped</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-num" id="metric-segments">282</div>
-          <div class="metric-label">Road segments analyzed</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-num" id="metric-assigned">275</div>
-          <div class="metric-label">Segments assigned to clusters</div>
-        </div>
-        <div class="metric-item">
-          <div class="metric-num" id="metric-verified">0</div>
-          <div class="metric-label">Real segments legally verified (pilot)</div>
+    <!-- Overlapping Trusted Product Statistics -->
+    <section class="stats-overlap-section" aria-label="Sitabuldi Pilot Metrics">
+      <div class="container">
+        <div class="stats-panel reveal">
+          <div class="stat-cell">
+            <div class="stat-value" id="metric-clusters">30</div>
+            <div class="stat-label">Road clusters mapped</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value" id="metric-segments">282</div>
+            <div class="stat-label">Road segments analyzed</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value" id="metric-assigned">275</div>
+            <div class="stat-label">Segments assigned to clusters</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-value" id="metric-verified">0</div>
+            <div class="stat-label">Real segments legally verified</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="how-it-works" class="section">
+    <!-- Product Features -->
+    <section class="section" id="features">
       <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">How It Works</span>
-          <h2>From street geometry to verified parking clarity.</h2>
-          <p>ParkEase never assumes a road permits parking from map lines alone. Every candidate passes through topological analysis and field verification.</p>
-        </div>
-
-        <div class="steps-grid">
-          <article class="step-card">
-            <div class="step-num">01</div>
-            <h3>Discover</h3>
-            <p>Find suitable nearby local streets and side-lane clusters mapped from OpenStreetMap road topology.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">02</div>
-            <h3>Verify</h3>
-            <p>Understand legal verification status, physical capacity, and real-time or probabilistic availability.</p>
-          </article>
-          <article class="step-card">
-            <div class="step-num">03</div>
-            <h3>Park</h3>
-            <p>Navigate cleanly via Google Maps, confirm your arrival, and release the space when you depart.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="about" class="section section-sage">
-      <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal">
           <span class="eyebrow">Platform Capabilities</span>
-          <h2>Built for urban curb intelligence.</h2>
+          <h2 class="section-title">Find your space. Not another parking problem.</h2>
+          <p class="section-lead">
+            Built on OpenStreetMap road topology, transparent field verification, and multi-source occupancy coordination.
+          </p>
         </div>
 
         <div class="features-grid">
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <article class="feature-card reveal">
+            <div class="lime-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="M21 21l-4.35-4.35" />
+              </svg>
             </div>
-            <h3>Smart Parking Discovery</h3>
-            <p>Network-constrained clustering groups connected residential and living-street lanes without treating arterial highways as parking.</p>
+            <h3>Roadside Parking Discovery</h3>
+            <p>Surfaces underutilized residential and living-street curbs while excluding arterial highways and pedestrian-only corridors.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+
+          <article class="feature-card reveal">
+            <div class="lime-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="6" cy="6" r="3" />
+                <circle cx="18" cy="6" r="3" />
+                <circle cx="12" cy="18" r="3" />
+                <path d="M8.5 7.5L10.8 15.2M15.5 7.5L13.2 15.2M9 6h6" />
+              </svg>
             </div>
-            <h3>Community Parking Reports</h3>
-            <p>Reconciles driver confirmations, local shopkeeper observations, and attendant updates with duplicate protection.</p>
+            <h3>Intelligent Road Clustering</h3>
+            <p>Splits roads at genuine intersections and groups connected local lanes into walkable geographical parking clusters.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+
+          <article class="feature-card reveal">
+            <div class="lime-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              </svg>
             </div>
-            <h3>Occupancy Intelligence</h3>
-            <p>Beta-Binomial Bayesian fusion separates confirmed sessions from probabilistic availability and confidence scores.</p>
+            <h3>Community Availability Updates</h3>
+            <p>Reconciles driver park/departure confirmations, shopkeeper observations, and attendant updates with duplicate protection.</p>
           </article>
-          <article class="feature-card">
-            <div class="feature-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+
+          <article class="feature-card reveal">
+            <div class="lime-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M3 3v18h18" />
+                <path d="M18 17V9M13 17V5M8 17v-3" />
+              </svg>
             </div>
-            <h3>Traffic-Aware Navigation</h3>
-            <p>Google Maps routing and live traffic context help drivers reach verified curbs without confusing traffic for occupancy.</p>
+            <h3>Smart Parking Recommendations</h3>
+            <p>Bayesian occupancy intelligence separates confirmed available spaces from probabilistic estimates and confidence scores.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section final-cta-section">
+    <!-- How It Works -->
+    <section class="section section-white" id="how-it-works">
       <div class="container">
-        <div class="final-cta-card">
-          <h2>Find a smarter way to park.</h2>
-          <p>Explore the Sitabuldi pilot dataset or launch the interactive Demo Mode to test live verification and parking coordination.</p>
-          <div class="hero-cta-row">
-            <a href="/driver" class="pe-btn pe-btn-primary pe-btn-lg">Explore ParkEase</a>
-            <a href="/driver?demo=1" class="pe-btn pe-btn-secondary pe-btn-lg">Launch Demo Mode</a>
+        <div class="section-head reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2 class="section-title">Three clear steps from street map to verified curb.</h2>
+        </div>
+
+        <div class="steps-row">
+          <article class="step-card reveal">
+            <div class="step-num">01 — Discover</div>
+            <h3>Explore mapped candidates</h3>
+            <p>Explore mapped roadside parking candidates around your destination using real street topology and distance sorting.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">02 — Verify</div>
+            <h3>Confirm legal suitability</h3>
+            <p>Parking suitability and legal permission are checked before a location can become available—unverified roads never show as open.</p>
+          </article>
+
+          <article class="step-card reveal">
+            <div class="step-num">03 — Park Smarter</div>
+            <h3>Navigate &amp; coordinate</h3>
+            <p>Use verified availability information and Google Maps navigation to reach your destination and confirm parking or departure.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dark Green Product Showcase -->
+    <section class="showcase-band" id="showcase">
+      <div class="container">
+        <div class="showcase-header reveal">
+          <div>
+            <span class="lime-pill">LIVE DISCOVERY EXPERIENCE</span>
+            <h2 class="showcase-title">Built for drivers who want clarity before they turn onto a lane.</h2>
+          </div>
+          <div class="showcase-actions">
+            <span class="demo-chip">DEMO — SIMULATED PARKING DATA</span>
+            <a href="/driver?demo=1" class="btn btn-lime">Try Demo Mode</a>
+          </div>
+        </div>
+
+        <div class="showcase-layout reveal">
+          <div class="showcase-frame">
+            <img
+              src="/home-static/assets/driver-preview.jpg"
+              alt="ParkEase Driver discovery view with destination search, filters, verification status, and Google Maps segments"
+              class="showcase-img"
+            />
+          </div>
+
+          <div class="showcase-callouts">
+            <div class="callout-item">
+              <span class="callout-tag">Map &amp; Clusters</span>
+              <h4>Color-coded curb segments</h4>
+              <p>Green for verified available, red for full, yellow for pending or uncertain, and muted grey for insufficient data.</p>
+            </div>
+            <div class="callout-item">
+              <span class="callout-tag">Search &amp; Filters</span>
+              <h4>Verified-only &amp; distance sorting</h4>
+              <p>Search destinations via Google Geocoding and filter by verified status, live availability, and 400 m proximity.</p>
+            </div>
+            <div class="callout-item">
+              <span class="callout-tag">Verification Guardrail</span>
+              <h4>Zero fabricated availability</h4>
+              <p>Real Sitabuldi lanes remain pending until physically verified; synthetic examples are isolated in Demo Mode.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Light Blue-Grey Why ParkEase Section -->
+    <section class="why-band" id="why-parkease">
+      <div class="container why-grid">
+        <div class="why-copy reveal">
+          <span class="eyebrow">Why ParkEase</span>
+          <h2 class="section-title">We are rethinking how cities discover parking.</h2>
+          <p class="section-lead">
+            Urban drivers spend unnecessary time circling blocks while local side lanes remain poorly understood. ParkEase pairs geospatial rigor with transparent governance.
+          </p>
+          <ul class="why-points">
+            <li><strong>Less unnecessary driving</strong> — Guide drivers directly to verified curbs instead of blind circling.</li>
+            <li><strong>Better use of urban roadside space</strong> — Surface underutilized local streets safely and lawfully.</li>
+            <li><strong>Community-powered observations</strong> — Combine driver confirmations with local shopkeeper and attendant updates.</li>
+            <li><strong>Geospatial intelligence</strong> — PostGIS spatial storage, intersection splitting, and Bayesian occupancy fusion.</li>
+            <li><strong>Transparent verification</strong> — Every legal permission, capacity, and evidence reference is auditable.</li>
+          </ul>
+          <div class="why-cta">
+            <a href="/" class="btn btn-dark">Inspect Admin Verification Console</a>
+          </div>
+        </div>
+
+        <div class="why-visual reveal">
+          <div class="admin-preview-card">
+            <div class="admin-preview-head">
+              <span>ParkEase Admin · MapLibre + PostGIS</span>
+              <span class="admin-pill">30 Sitabuldi Clusters</span>
+            </div>
+            <img
+              src="/home-static/assets/admin-preview.jpg"
+              alt="ParkEase Admin MapLibre dashboard showing 30 Sitabuldi road clusters and 282 analyzed segments"
+              class="admin-preview-img"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final Dark-Green Rounded CTA -->
+    <section class="final-cta-section">
+      <div class="container">
+        <div class="final-cta-box reveal">
+          <span class="lime-pill">READY FOR SITABULDI &amp; BEYOND</span>
+          <h2>Spend less time searching. More time moving.</h2>
+          <p>
+            Explore the Sitabuldi geospatial dataset or test the end-to-end verification and occupancy workflow in Demo Mode.
+          </p>
+          <div class="final-cta-actions">
+            <a href="/driver" class="btn btn-lime btn-lg">Explore ParkEase</a>
+            <a href="/driver?demo=1" class="btn btn-outline-light btn-lg">Launch Interactive Demo</a>
           </div>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Minimal Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
-        <div class="brand-name">ParkEase</div>
-        <p class="footer-note">Pilot location: Sitabuldi, Nagpur, Maharashtra, India.</p>
-        <p class="footer-note">Privacy &amp; Demo Notice: Driver sessions use anonymous browser IDs. Real Sitabuldi roads require physical &amp; legal verification before public availability is enabled.</p>
+      <div class="footer-brand">
+        <a href="/home" class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="7" fill="#003D25" />
+              <path d="M8.5 17V7h4.2c2.1 0 3.4 1.15 3.4 3.05 0 1.9-1.3 3.05-3.4 3.05h-2.15V17H8.5zm2.05-5.6h1.95c.98 0 1.55-.48 1.55-1.35 0-.86-.57-1.35-1.55-1.35h-1.95v2.7z" fill="#C8FF36" />
+            </svg>
+          </span>
+          <span class="brand-name">ParkEase</span>
+        </a>
+        <p class="footer-meta">Pilot locality: Sitabuldi, Nagpur, Maharashtra, India.</p>
       </div>
-      <div class="footer-links">
-        <div>
-          <h4>Product</h4>
-          <a href="/driver">Discover Parking</a>
-          <a href="/driver?demo=1">Interactive Demo</a>
-          <a href="/">Admin Dashboard</a>
-        </div>
-        <div>
-          <h4>About</h4>
-          <a href="#how-it-works">How It Works</a>
-          <a href="#about">Capabilities</a>
-        </div>
-        <div>
-          <h4>Contact</h4>
-          <span class="footer-contact">Nagpur Pilot Team</span>
-        </div>
+
+      <nav class="footer-nav" aria-label="Footer Navigation">
+        <a href="#why-parkease">About</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="/driver">Discover Parking</a>
+        <a href="/">Admin Console</a>
+        <a href="mailto:team@parkease.local">Contact</a>
+      </nav>
+
+      <div class="footer-copy">
+        &copy; 2026 ParkEase. Geospatial Roadside Parking Platform.
       </div>
     </div>
   </footer>

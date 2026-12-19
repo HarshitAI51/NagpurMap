@@ -32,6 +32,7 @@ parkease = [
     "web/*",
     "web_driver/*",
     "web_home/*",
+    "web_home/assets/*",
     "web_shared/*",
 ]
 
