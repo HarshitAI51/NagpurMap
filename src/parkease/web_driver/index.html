@@ -3,157 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ParkEase Driver — Side-Lane Parking Discovery</title>
+  <title>ParkEase Driver — Discover Parking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/design-static/tokens.css" />
   <link rel="stylesheet" href="/driver-static/styles.css" />
 </head>
 <body>
-  <div id="app">
-    <aside id="sidebar" class="sidebar" aria-label="Parking Discovery Panel">
-      <header class="sidebar-header">
-        <div class="brand-row">
-          <div>
-            <h1 class="brand-title">ParkEase Driver</h1>
-            <p class="brand-subtitle" id="locality-name">Sitabuldi, Nagpur</p>
+  <div id="driver-shell" class="driver-shell">
+    <!-- Left Sidebar (Simplified Filters & Navigation) -->
+    <aside id="filters-sidebar" class="filters-sidebar" aria-label="Parking Filters">
+      <div class="sidebar-top">
+        <a href="/home" class="brand-lockup">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4.42-3.58-8-8-8z" fill="#245B4A"/>
+            <path d="M9.75 13.5V7.5h2.6c1.38 0 2.25.78 2.25 1.98 0 1.2-.87 1.98-2.25 1.98h-1.25v2.04H9.75zm1.35-3.22h1.1c.64 0 1.03-.31 1.03-.8 0-.5-.39-.8-1.03-.8h-1.1v1.6z" fill="#FFFFFF"/>
+          </svg>
+          <span class="brand-name">ParkEase</span>
+        </a>
+        <button id="close-filters-drawer-btn" class="drawer-close-btn" type="button" aria-label="Close filters">✕</button>
+      </div>
+
+      <div class="locality-chip">
+        <span class="locality-dot"></span>
+        <span id="locality-name">Sitabuldi, Nagpur</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Views">
+        <a href="/driver" class="side-nav-item active">Discover</a>
+        <a href="/home" class="side-nav-item">Home Overview</a>
+        <a href="/" class="side-nav-item">Admin Dashboard</a>
+      </nav>
+
+      <div class="demo-switch-card">
+        <label class="switch-row">
+          <input type="checkbox" id="demo-mode-toggle" />
+          <span>Demo Mode (Simulated)</span>
+        </label>
+        <p class="micro-note">Explore simulated verified parking without altering real Sitabuldi records.</p>
+      </div>
+
+      <div class="filter-group">
+        <h2 class="filter-title">Filters</h2>
+        <label class="check-item">
+          <input type="checkbox" id="verified-only-toggle" />
+          <span>Verified parking only</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="available-now-toggle" />
+          <span>Available now</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="nearby-only-toggle" />
+          <span>Nearby (&le; 400 m)</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="traffic-layer-toggle" />
+          <span>Live traffic context</span>
+        </label>
+        <p class="micro-note">Traffic is for route context only and never indicates parking occupancy.</p>
+      </div>
+
+      <details class="secondary-filters">
+        <summary class="filter-title">More filters</summary>
+        <div class="secondary-body">
+          <div class="sub-filter-block">
+            <span class="sub-filter-label">Verification status</span>
+            <label class="check-item">
+              <input type="checkbox" class="ver-filter" value="verified" checked />
+              <span>Legally verified</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="ver-filter" value="pending" checked />
+              <span>Pending verification</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="other-candidates-toggle" />
+              <span>Other road candidates (rejected / insufficient)</span>
+            </label>
           </div>
-          <a href="/" class="admin-link" title="Open MapLibre Admin Dashboard">Admin Dashboard</a>
+          <div class="sub-filter-block">
+            <span class="sub-filter-label">Availability status</span>
+            <label class="check-item">
+              <input type="checkbox" class="avail-filter" value="available" checked />
+              <span>Available</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="avail-filter" value="full" checked />
+              <span>Full</span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" class="avail-filter" value="uncertain" checked />
+              <span>Uncertain / Pending</span>
+            </label>
+          </div>
+        </div>
+      </details>
+
+      <div class="filter-group">
+        <h2 class="filter-title">Map Legend</h2>
+        <div class="legend-list">
+          <div class="legend-item"><span class="swatch" style="background:#219765;"></span>Verified available</div>
+          <div class="legend-item"><span class="swatch" style="background:#D95757;"></span>Verified full</div>
+          <div class="legend-item"><span class="swatch" style="background:#D9A441;"></span>Uncertain / Pending</div>
+          <div class="legend-item"><span class="swatch" style="background:#7C8580;"></span>Unverified / Other</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Central Results Column -->
+    <section id="results-column" class="results-column" aria-label="Discover Parking Results">
+      <div class="results-header">
+        <div class="results-title-row">
+          <div>
+            <h1 class="results-title">Discover parking</h1>
+            <p class="results-subtitle">Verified roadside spaces &amp; local candidates nearby.</p>
+          </div>
+          <button id="open-filters-drawer-btn" class="pe-btn pe-btn-secondary mobile-filter-btn" type="button">
+            Filters
+          </button>
         </div>
 
-        <div id="pilot-eligibility-banner" class="notice-banner" role="status">
+        <div id="demo-banner" class="pe-demo-banner" hidden>
+          DEMO MODE — SIMULATED PARKING DATA
+        </div>
+
+        <div id="pilot-eligibility-banner" class="pilot-notice" role="status">
           Checking verified parking availability…
         </div>
-      </header>
 
-      <section class="panel-section">
-        <label class="field-label" for="destination-input">Search Destination or Lane</label>
-        <div class="search-row">
+        <div class="search-controls">
           <input
             type="search"
             id="destination-input"
             class="search-input"
-            placeholder="e.g. Sitabuldi Main Road, Variety Square..."
+            placeholder="Search destination or street name..."
             aria-label="Search destination"
           />
-          <button id="search-btn" type="button" class="btn-secondary">Find</button>
+          <button id="search-btn" type="button" class="pe-btn pe-btn-primary">Find</button>
         </div>
-        <div class="filter-row">
-          <label class="checkbox-label">
-            <input type="checkbox" id="verified-only-toggle" />
-            <span>Legally verified only</span>
-          </label>
-          <label class="checkbox-label">
-            <input type="checkbox" id="traffic-layer-toggle" />
-            <span>Live traffic</span>
-          </label>
+
+        <div class="sort-sync-row">
+          <select id="sort-select" class="sort-select" aria-label="Sort results">
+            <option value="verified_first">Sort: Verified first, then distance</option>
+            <option value="distance">Sort: Nearest first</option>
+            <option value="length_desc">Sort: Longest curb first</option>
+          </select>
+          <button id="refresh-availability-btn" type="button" class="pe-btn pe-btn-secondary btn-compact">
+            Refresh
+          </button>
         </div>
-        <div class="refresh-row">
-          <button id="refresh-availability-btn" type="button" class="btn-secondary">Refresh Availability</button>
+        <div class="meta-bar">
+          <span><strong id="nearby-count">0</strong> locations shown</span>
           <span id="feed-sync-status" class="micro-note">Auto-refreshes every 30s</span>
         </div>
-        <p class="micro-note">
-          Traffic visualization is for route context only and never indicates parking occupancy.
-        </p>
-      </section>
+      </div>
 
-      <section class="panel-section legend-section">
-        <h2 class="section-title">Eligibility &amp; Availability Legend</h2>
-        <div class="legend-grid">
-          <div class="legend-item">
-            <span class="swatch" style="background:#16a34a;"></span>
-            <span>Legally verified available</span>
-          </div>
-          <div class="legend-item">
-            <span class="swatch" style="background:#eab308;"></span>
-            <span>Pending field verification</span>
-          </div>
-          <div class="legend-item">
-            <span class="swatch" style="background:#dc2626;"></span>
-            <span>Restricted / Full</span>
-          </div>
-          <div class="legend-item">
-            <span class="swatch" style="background:#64748b;"></span>
-            <span>Unverified / Insufficient data</span>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel-section details-panel" id="segment-panel" hidden>
-        <div class="panel-header-row">
-          <h2 class="section-title">Selected Street Segment</h2>
+      <!-- Selected Parking Panel -->
+      <div id="segment-panel" class="selected-card" hidden>
+        <div class="selected-head">
+          <span id="seg-status-badge" class="status-badge">PENDING FIELD VERIFICATION</span>
           <button id="close-segment-btn" type="button" class="text-btn">Close</button>
         </div>
 
-        <div class="seg-hero">
-          <div id="seg-status-badge" class="status-badge">PENDING FIELD VERIFICATION</div>
-          <h3 id="seg-road-name" class="seg-title">Unnamed local street.</h3>
-          <div class="seg-pills">
-            <span class="seg-pill" id="seg-length-pill">— m</span>
-            <span class="seg-pill mono" id="seg-id-pill">—</span>
-            <span class="seg-pill" id="seg-osm-pill">OSM —</span>
+        <h2 id="seg-road-name" class="selected-title">Unnamed local street.</h2>
+        <div id="seg-distance-line" class="selected-submeta"></div>
+
+        <!-- Verified Segment Availability Hero -->
+        <div id="verified-hero-box" class="verified-hero" hidden>
+          <div class="avail-callout">
+            <span id="seg-hero-avail-num" class="avail-big">—</span>
+            <span id="seg-hero-avail-label" class="avail-caption">spaces available</span>
+          </div>
+          <div class="verified-subgrid">
+            <div><span>Verified capacity</span><strong id="seg-capacity">—</strong></div>
+            <div><span>Confirmed occupied</span><strong id="seg-occupied">—</strong></div>
+            <div><span>Last updated</span><strong id="seg-updated">—</strong></div>
           </div>
         </div>
 
-        <div class="metrics-card">
-          <dl class="metrics-list" id="seg-availability-box">
-            <div><dt>Verification Status</dt><dd id="seg-ver-status">—</dd></div>
-            <div><dt>Segment Length</dt><dd id="seg-length-val">—</dd></div>
-            <div><dt>Verified Capacity</dt><dd id="seg-capacity">Parking capacity has not been verified.</dd></div>
-            <div><dt>Confirmed Available</dt><dd id="seg-confirmed-avail">Unavailable — legal verification pending.</dd></div>
-            <div><dt>Expected Available</dt><dd id="seg-expected-avail">Unavailable — legal verification pending.</dd></div>
-            <div><dt>Prob. &ge; 1 Space</dt><dd id="seg-prob1">Unavailable — legal verification pending.</dd></div>
-            <div><dt>Prob. &ge; 2 Spaces</dt><dd id="seg-prob2">Unavailable — legal verification pending.</dd></div>
-            <div><dt>Confidence / Freshness</dt><dd id="seg-confidence">Unavailable — legal verification pending.</dd></div>
-            <div><dt>Last Updated</dt><dd id="seg-updated">No verified observations</dd></div>
-          </dl>
+        <!-- Unverified / Rejected Explanation -->
+        <div id="unverified-notice-box" class="unverified-box" hidden>
+          <p id="unverified-notice-text">
+            This road has not yet been approved for public parking. Parking availability is not enabled until legal permission and physical capacity are verified.
+          </p>
         </div>
 
-        <div id="seg-why-unavailable" class="why-box">
-          <div class="why-title">Why is this road not available yet?</div>
-          <ul class="why-list">
-            <li>Legal parking permission not confirmed.</li>
-            <li>Road width and usable curb space require inspection.</li>
-            <li>Verified parking capacity is unavailable.</li>
-          </ul>
-        </div>
-
-        <div class="action-buttons">
-          <a id="navigate-btn" class="btn-primary" href="#" target="_blank" rel="noopener noreferrer">
-            Navigate (Google Maps)
+        <div class="selected-actions-bar">
+          <a id="navigate-btn" class="pe-btn pe-btn-primary nav-full-btn" href="#" target="_blank" rel="noopener noreferrer">
+            Navigate with Google Maps
           </a>
         </div>
 
-        <div class="driver-actions" id="driver-actions-box">
-          <h4 class="sub-title">Driver &amp; Community Reporting</h4>
+        <!-- Driver Actions (Verified Segments Only) -->
+        <div id="driver-actions-box" class="driver-actions" hidden>
           <div class="action-row">
-            <button id="confirm-parked-btn" type="button" class="btn-secondary">Confirm Parked</button>
-            <button id="confirm-depart-btn" type="button" class="btn-secondary" disabled>Confirm Departure</button>
+            <button id="confirm-parked-btn" type="button" class="pe-btn pe-btn-primary">Confirm Parked</button>
+            <button id="confirm-depart-btn" type="button" class="pe-btn pe-btn-secondary" disabled>Confirm Departure</button>
           </div>
           <form id="report-form" class="report-form">
-            <label for="report-occupied-input">Observed occupied vehicles (optional)</label>
-            <div class="search-row">
+            <label for="report-occupied-input">Report observed occupied spaces</label>
+            <div class="search-controls">
               <input type="number" id="report-occupied-input" min="0" placeholder="e.g. 2" />
-              <button type="submit" id="report-submit-btn" class="btn-secondary">Report</button>
+              <button type="submit" id="report-submit-btn" class="pe-btn pe-btn-secondary">Report</button>
             </div>
           </form>
           <div id="action-feedback" class="action-feedback" role="status"></div>
         </div>
-      </section>
 
-      <section class="panel-section nearby-section">
-        <div class="panel-header-row">
-          <h2 class="section-title">Nearby Parking Candidates</h2>
-          <span id="nearby-count" class="count-pill">0</span>
-        </div>
-        <ul id="nearby-list" class="nearby-list"></ul>
-      </section>
-    </aside>
+        <!-- Expandable Parking Details -->
+        <details class="tech-details">
+          <summary>Parking details</summary>
+          <dl class="metrics-list">
+            <div id="row-expected-avail"><dt>Expected availability (est.)</dt><dd id="seg-expected-avail">—</dd></div>
+            <div id="row-prob1"><dt>Probability &ge; 1 space</dt><dd id="seg-prob1">—</dd></div>
+            <div id="row-confidence"><dt>Confidence &amp; freshness</dt><dd id="seg-confidence">—</dd></div>
+            <div><dt>Verification status</dt><dd id="seg-ver-status">—</dd></div>
+            <div><dt>Segment length</dt><dd id="seg-length-val">—</dd></div>
+            <div><dt>Segment / OSM ID</dt><dd id="seg-ids-val" class="mono">—</dd></div>
+          </dl>
+        </details>
+      </div>
 
+      <ul id="nearby-list" class="nearby-list"></ul>
+    </section>
+
+    <!-- Right Map Stage -->
     <main class="map-stage">
       <div id="map" class="map-canvas"></div>
+      <button id="locate-me-btn" class="locate-btn" type="button" title="Center on my current location">
+        My Location
+      </button>
       <div id="map-fallback-banner" class="map-fallback-banner" hidden role="alert"></div>
       <div id="loading-overlay" class="loading-overlay">
         <div class="spinner"></div>
-        <span>Loading ParkEase Driver Map…</span>
+        <span>Loading ParkEase Discovery Map…</span>
       </div>
+      <div id="toast" class="toast" hidden role="status"></div>
     </main>
   </div>
 

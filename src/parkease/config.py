@@ -10,7 +10,19 @@ from pydantic import BaseModel, Field, model_validator
 def get_database_url() -> str | None:
     """Return configured PostgreSQL/PostGIS URL from PARKEASE_DATABASE_URL, or None."""
     val = os.getenv("PARKEASE_DATABASE_URL", "").strip()
-    return val or None
+    if not val:
+        return None
+    if val.startswith("postgres://"):
+        val = "postgresql+psycopg://" + val[len("postgres://"):]
+    elif val.startswith("postgresql://"):
+        val = "postgresql+psycopg://" + val[len("postgresql://"):]
+    return val
+
+
+def is_production_env() -> bool:
+    """Return True when running in production (PARKEASE_ENV=production or Railway)."""
+    env = os.getenv("PARKEASE_ENV", "").strip().lower()
+    return env == "production" or bool(os.getenv("RAILWAY_ENVIRONMENT", "").strip())
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]

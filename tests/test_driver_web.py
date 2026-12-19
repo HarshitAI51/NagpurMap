@@ -14,9 +14,8 @@ def test_driver_route_and_static_assets_served() -> None:
     assert resp.status_code == 200
     assert "ParkEase Driver" in resp.text
     assert "PENDING FIELD VERIFICATION" in resp.text
-    assert "Unavailable — legal verification pending." in resp.text
-    assert "Parking capacity has not been verified." in resp.text
-    assert "Why is this road not available yet?" in resp.text
+    assert "This road has not yet been approved for public parking." in resp.text
+    assert "Parking details" in resp.text
     assert "Unnamed local street." in resp.text
     assert 'href="/"' in resp.text
     assert "/driver-static/driver.js" in resp.text
@@ -29,8 +28,7 @@ def test_driver_route_and_static_assets_served() -> None:
     assert "maps.googleapis.com/maps/api/js" in js_resp.text
     assert "TrafficLayer" in js_resp.text
     assert "Unnamed local street." in js_resp.text
-    assert "Unavailable — legal verification pending." in js_resp.text
-    assert "Parking capacity has not been verified." in js_resp.text
+    assert "Parking permission not confirmed." in js_resp.text
 
 
 def test_public_config_reads_env_var_without_hardcoding(monkeypatch) -> None:

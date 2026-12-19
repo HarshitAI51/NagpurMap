@@ -196,6 +196,7 @@ def test_app_selects_postgres_backend_when_env_configured(monkeypatch, tmp_path:
     mock_spatial.get_clusters_geojson.return_value = {"type": "FeatureCollection", "features": []}
     mock_spatial.get_segments_geojson.return_value = {"type": "FeatureCollection", "features": []}
 
+    monkeypatch.setattr(app_module.DatabaseManager, "health_check", lambda self: True)
     monkeypatch.setattr(app_module, "PostgresSpatialRepository", lambda db: mock_spatial)
     pg_app = create_app()
     client = TestClient(pg_app)

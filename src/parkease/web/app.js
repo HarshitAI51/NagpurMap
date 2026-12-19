@@ -3,6 +3,7 @@
   const DEFAULT_ZOOM = 15.5;
 
   const state = {
+    demoMode: false,
     clusters: null,
     segments: null,
     suitabilitySegments: null,
@@ -14,6 +15,12 @@
   };
 
   const els = {
+    adminDemoToggle: document.getElementById("admin-demo-toggle"),
+    resetDemoBtn: document.getElementById("reset-demo-btn"),
+    adminDemoBanner: document.getElementById("admin-demo-banner"),
+    backendStatusPill: document.getElementById("backend-status-pill"),
+    suitabilityFilter: document.getElementById("suitability-filter"),
+    verifySegmentMeta: document.getElementById("verify-segment-meta"),
     sidebar: document.getElementById("sidebar"),
     toggleSidebarBtn: document.getElementById("toggle-sidebar-btn"),
     openSidebarBtn: document.getElementById("open-sidebar-btn"),
@@ -241,6 +248,15 @@
     state.selectedSegmentId = props.segment_id;
     els.verifyPanel.hidden = false;
     els.verifySegmentLabel.textContent = `${props.segment_id} (${props.road_name || "Unnamed"})`;
+    if (els.verifySegmentMeta) {
+      const missing = Array.isArray(props.missing_data_fields) && props.missing_data_fields.length
+        ? props.missing_data_fields.join(", ")
+        : "None reported";
+      els.verifySegmentMeta.innerHTML =
+        `<strong>OSM ID:</strong> ${props.osm_id ?? "—"} · <strong>Length:</strong> ${props.length_meters ?? "—"} m<br>` +
+        `<strong>Suitability Score:</strong> ${props.suitability_score ?? "—"} / 100<br>` +
+        `<strong>Missing Data:</strong> ${missing}`;
+    }
     els.verifyStatus.value = props.suitability_status || "Candidate for field inspection";
     els.verifyPermission.checked = Boolean(props.legal_parking_permission);
     els.verifyVehicles.value = Array.isArray(props.vehicle_types_permitted)
@@ -347,25 +363,46 @@
 
   async function loadMapData() {
     try {
-      const [summaryResp, clustersResp, segmentsResp, suitResp] = await Promise.all([
-        fetch("/api/map/summary"),
-        fetch("/api/map/clusters"),
-        fetch("/api/map/segments"),
-        fetch("/api/suitability/segments"),
-      ]);
+      if (state.demoMode) {
+        const demoResp = await fetch("/api/demo/feed");
+        if (!demoResp.ok) throw new Error("Failed to load demo dataset.");
+        const feed = await demoResp.json();
+        state.summary = feed.summary;
+        state.clusters = feed.clusters;
+        state.segments = feed.segments;
+      } else {
+        const [summaryResp, clustersResp, segmentsResp, suitResp] = await Promise.all([
+          fetch("/api/map/summary"),
+          fetch("/api/map/clusters"),
+          fetch("/api/map/segments"),
+          fetch("/api/suitability/segments"),
+        ]);
 
-      if (!summaryResp.ok || !clustersResp.ok || !segmentsResp.ok) {
-        throw new Error("Failed to load geospatial datasets from backend API.");
+        if (!summaryResp.ok || !clustersResp.ok || !segmentsResp.ok) {
+          throw new Error("Failed to load geospatial datasets from backend API.");
+        }
+
+        state.summary = await summaryResp.json();
+        state.clusters = await clustersResp.json();
+        const baseSegments = await segmentsResp.json();
+        state.suitabilitySegments = suitResp.ok ? await suitResp.json() : null;
+        state.segments = state.suitabilitySegments || baseSegments;
       }
 
-      state.summary = await summaryResp.json();
-      state.clusters = await clustersResp.json();
-      const baseSegments = await segmentsResp.json();
-      state.suitabilitySegments = suitResp.ok ? await suitResp.json() : null;
-      state.segments = state.suitabilitySegments || baseSegments;
+      if (els.backendStatusPill && state.summary?.storage_backend === "postgresql_postgis") {
+        els.backendStatusPill.textContent = "PostGIS Connected";
+      }
 
       updateSummaryUI(state.summary);
       renderClusterList();
+
+      if (map.getSource("clusters-src")) {
+        map.getSource("clusters-src").setData(state.clusters);
+        map.getSource("segments-src").setData(state.segments);
+        applyColorMode();
+        hideLoading();
+        return;
+      }
 
       map.addSource("clusters-src", {
         type: "geojson",
@@ -539,7 +576,10 @@
     };
 
     try {
-      const resp = await fetch(`/api/segments/${state.selectedSegmentId}/verify`, {
+      const verifyUrl = state.demoMode
+        ? `/api/demo/segments/${state.selectedSegmentId}/verify`
+        : `/api/segments/${state.selectedSegmentId}/verify`;
+      const resp = await fetch(verifyUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -549,32 +589,78 @@
         throw new Error(body.detail || "Failed to save verification");
       }
 
-      const [segResp, sumResp] = await Promise.all([
-        fetch("/api/suitability/segments"),
-        fetch("/api/suitability/summary"),
-      ]);
-      if (segResp.ok) {
-        state.segments = await segResp.json();
-        map.getSource("segments-src").setData(state.segments);
-        const updatedFeat = state.segments.features.find(
-          (f) => f.properties.segment_id === state.selectedSegmentId
-        );
-        if (updatedFeat) {
-          const coords = updatedFeat.geometry.coordinates;
-          const mid = coords[Math.floor(coords.length / 2)];
-          await showSegmentPopup(updatedFeat, mid);
+      if (state.demoMode) {
+        const feedResp = await fetch("/api/demo/feed");
+        if (feedResp.ok) {
+          const feed = await feedResp.json();
+          state.segments = feed.segments;
+          map.getSource("segments-src").setData(state.segments);
         }
+        els.verifyFeedback.style.color = "#219765";
+        els.verifyFeedback.textContent = `Demo Saved (${body.map_color_state.toUpperCase()})`;
+      } else {
+        const [segResp, sumResp] = await Promise.all([
+          fetch("/api/suitability/segments"),
+          fetch("/api/suitability/summary"),
+        ]);
+        if (segResp.ok) {
+          state.segments = await segResp.json();
+          map.getSource("segments-src").setData(state.segments);
+          const updatedFeat = state.segments.features.find(
+            (f) => f.properties.segment_id === state.selectedSegmentId
+          );
+          if (updatedFeat) {
+            const coords = updatedFeat.geometry.coordinates;
+            const mid = coords[Math.floor(coords.length / 2)];
+            await showSegmentPopup(updatedFeat, mid);
+          }
+        }
+        const suitSummary = sumResp.ok ? await sumResp.json() : null;
+        const verifiedTotal = suitSummary?.status_counts?.["Legally verified"] ?? "";
+        els.verifyFeedback.style.color = "#219765";
+        els.verifyFeedback.textContent =
+          verifiedTotal !== ""
+            ? `Saved (${body.map_color_state.toUpperCase()} · ${verifiedTotal} verified)`
+            : `Saved (${body.map_color_state.toUpperCase()})`;
       }
-      const suitSummary = sumResp.ok ? await sumResp.json() : null;
-      const verifiedTotal = suitSummary?.status_counts?.["Legally verified"] ?? "";
-      els.verifyFeedback.style.color = "#16a34a";
-      els.verifyFeedback.textContent =
-        verifiedTotal !== ""
-          ? `Saved (${body.map_color_state.toUpperCase()} · ${verifiedTotal} verified)`
-          : `Saved (${body.map_color_state.toUpperCase()})`;
     } catch (err) {
-      els.verifyFeedback.style.color = "#dc2626";
+      els.verifyFeedback.style.color = "#D95757";
       els.verifyFeedback.textContent = err instanceof Error ? err.message : "Error saving";
+    }
+  });
+
+  els.suitabilityFilter?.addEventListener("change", (e) => {
+    const val = e.target.value;
+    if (val === "all") {
+      map.setFilter("segments-assigned", ["==", ["get", "assignment_status"], "assigned"]);
+      map.setFilter("segments-unassigned", ["==", ["get", "assignment_status"], "unassigned"]);
+    } else {
+      map.setFilter("segments-assigned", [
+        "all",
+        ["==", ["get", "assignment_status"], "assigned"],
+        ["==", ["get", "suitability_status"], val],
+      ]);
+      map.setFilter("segments-unassigned", [
+        "all",
+        ["==", ["get", "assignment_status"], "unassigned"],
+        ["==", ["get", "suitability_status"], val],
+      ]);
+    }
+  });
+
+  els.adminDemoToggle?.addEventListener("change", async (e) => {
+    state.demoMode = e.target.checked;
+    if (els.adminDemoBanner) els.adminDemoBanner.hidden = !state.demoMode;
+    if (els.resetDemoBtn) els.resetDemoBtn.hidden = !state.demoMode;
+    els.verifyPanel.hidden = true;
+    await loadMapData();
+  });
+
+  els.resetDemoBtn?.addEventListener("click", async () => {
+    if (!window.confirm("Reset all Demo Mode verifications and simulated sessions?")) return;
+    const resp = await fetch("/api/demo/reset", { method: "POST" });
+    if (resp.ok) {
+      await loadMapData();
     }
   });
 

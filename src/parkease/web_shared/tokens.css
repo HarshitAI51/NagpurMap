@@ -1,0 +1,109 @@
+/* ParkEase Design System Tokens */
+:root {
+  --pe-bg: #F7F8F6;
+  --pe-card: #FFFFFF;
+  --pe-text: #171A19;
+  --pe-text-secondary: #777F7B;
+  --pe-text-muted: #A1A7A3;
+  --pe-brand: #245B4A;
+  --pe-brand-hover: #1D4A3C;
+  --pe-sage-soft: #E5EFEB;
+  --pe-sage-bg: #EFF4F1;
+  --pe-border: #E9ECE9;
+  --pe-marker-accent: #D99A55;
+
+  --pe-success: #219765;
+  --pe-success-bg: #E6F6EE;
+  --pe-danger: #D95757;
+  --pe-danger-bg: #FCECEC;
+  --pe-warning: #D9A441;
+  --pe-warning-bg: #FDF5E6;
+  --pe-neutral: #7C8580;
+  --pe-neutral-bg: #F1F3F2;
+
+  --pe-radius-sm: 8px;
+  --pe-radius-input: 10px;
+  --pe-radius-card: 14px;
+  --pe-radius-panel: 18px;
+  --pe-radius-hero: 24px;
+
+  --pe-shadow-sm: 0 2px 8px rgba(23, 26, 25, 0.04);
+  --pe-shadow-md: 0 8px 24px rgba(23, 26, 25, 0.06);
+  --pe-shadow-lg: 0 16px 40px rgba(23, 26, 25, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--pe-text);
+  background: var(--pe-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+.pe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--pe-radius-sm);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 10px 16px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+}
+
+.pe-btn-primary {
+  background: var(--pe-brand);
+  color: #FFFFFF;
+  border: 1px solid var(--pe-brand);
+}
+
+.pe-btn-primary:hover:not(:disabled) {
+  background: var(--pe-brand-hover);
+  border-color: var(--pe-brand-hover);
+}
+
+.pe-btn-secondary {
+  background: var(--pe-card);
+  color: var(--pe-text);
+  border: 1px solid var(--pe-border);
+}
+
+.pe-btn-secondary:hover:not(:disabled) {
+  background: var(--pe-sage-bg);
+  border-color: var(--pe-brand);
+}
+
+.pe-btn-danger {
+  background: var(--pe-danger-bg);
+  color: var(--pe-danger);
+  border: 1px solid rgba(217, 87, 87, 0.35);
+}
+
+.pe-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pe-demo-banner {
+  background: var(--pe-warning-bg);
+  color: #7D5A18;
+  border: 1px solid rgba(217, 164, 65, 0.45);
+  border-radius: var(--pe-radius-sm);
+  padding: 6px 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-align: center;
+}

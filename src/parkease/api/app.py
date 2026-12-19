@@ -2,24 +2,29 @@
 
 from __future__ import annotations
 
+import logging
 import os
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from parkease.api.map_service import MapDataService
-from parkease.config import PROCESSED_DATA_DIR, get_database_url
+from parkease.config import PROCESSED_DATA_DIR, get_database_url, is_production_env
 from parkease.db import (
+    DatabaseError,
     DatabaseManager,
     PostgresHistoricalDemandRepository,
     PostgresOccupancyRepository,
     PostgresSpatialRepository,
     PostgresVerificationRepository,
 )
+
+logger = logging.getLogger(__name__)
+from parkease.demo import DEMO_DATA_DIR, DemoEnvironment
 from parkease.intelligence import (
     HistoricalDemandModel,
     IntelligenceSummary,
@@ -41,6 +46,8 @@ from parkease.suitability.verification_store import (
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
 DRIVER_WEB_DIR = Path(__file__).resolve().parents[1] / "web_driver"
+HOME_WEB_DIR = Path(__file__).resolve().parents[1] / "web_home"
+SHARED_WEB_DIR = Path(__file__).resolve().parents[1] / "web_shared"
 
 
 class VerificationPayload(BaseModel):
@@ -82,6 +89,7 @@ def create_app(
     occupancy_state_path: Path = PROCESSED_DATA_DIR / "sitabuldi_occupancy_state.json",
     history_path: Path = PROCESSED_DATA_DIR / "sitabuldi_historical_demand.json",
     database_url: str | None = None,
+    demo_dir: Path = DEMO_DATA_DIR,
 ) -> FastAPI:
     """Create and configure the ParkEase FastAPI application."""
     application = FastAPI(
@@ -90,12 +98,37 @@ def create_app(
         description="Interactive map, suitability verification, occupancy coordination, and probabilistic intelligence API.",
     )
     resolved_db_url = database_url if database_url is not None else get_database_url()
+    production_mode = is_production_env()
     db_manager: DatabaseManager | None = None
     spatial_repo: PostgresSpatialRepository | None = None
 
     service = MapDataService(clusters_path=clusters_path, segments_path=segments_path)
+    if production_mode and not resolved_db_url:
+        raise RuntimeError(
+            "PARKEASE_DATABASE_URL is required in production (PARKEASE_ENV=production or Railway). "
+            "Refusing to fall back to JSON storage."
+        )
+
     if resolved_db_url:
-        db_manager = DatabaseManager(resolved_db_url)
+        candidate_db = DatabaseManager(resolved_db_url)
+        try:
+            candidate_db.health_check()
+            if production_mode:
+                candidate_db.init_schema()
+            db_manager = candidate_db
+        except DatabaseError as exc:
+            candidate_db.dispose()
+            if production_mode:
+                raise RuntimeError(
+                    f"PostgreSQL + PostGIS connection failed in production: {exc}"
+                ) from exc
+            logger.warning(
+                "PARKEASE_DATABASE_URL is configured but PostgreSQL is unreachable (%s). "
+                "Falling back to JSON/GeoJSON storage.",
+                exc,
+            )
+
+    if db_manager is not None:
         spatial_repo = PostgresSpatialRepository(db_manager)
         verification_store: Any = PostgresVerificationRepository(db_manager)
         occ_repo = PostgresOccupancyRepository(db_manager)
@@ -117,11 +150,23 @@ def create_app(
         )
         historical_model = HistoricalDemandModel(history_path=history_path)
 
+    @application.exception_handler(DatabaseError)
+    def handle_database_error(_request: Request, exc: DatabaseError) -> JSONResponse:
+        return JSONResponse(
+            status_code=503,
+            content={"detail": f"Database unavailable: {exc}"},
+        )
+
     estimator = ProbabilisticOccupancyEstimator(
         coordinator=coordinator,
         historical_model=historical_model,
     )
+    demo_env = DemoEnvironment(demo_dir=demo_dir)
 
+    if SHARED_WEB_DIR.exists():
+        application.mount("/design-static", StaticFiles(directory=str(SHARED_WEB_DIR)), name="design-static")
+    if HOME_WEB_DIR.exists():
+        application.mount("/home-static", StaticFiles(directory=str(HOME_WEB_DIR)), name="home-static")
     if WEB_DIR.exists():
         application.mount("/static", StaticFiles(directory=str(WEB_DIR)), name="static")
     if DRIVER_WEB_DIR.exists():
@@ -134,12 +179,51 @@ def create_app(
             raise HTTPException(status_code=404, detail="Frontend index.html not found")
         return FileResponse(index_file)
 
+    @application.get("/home", include_in_schema=False)
+    def home_index() -> FileResponse:
+        index_file = HOME_WEB_DIR / "index.html"
+        if not index_file.exists():
+            raise HTTPException(status_code=404, detail="Home index.html not found")
+        return FileResponse(index_file)
+
     @application.get("/driver", include_in_schema=False)
     def driver_index() -> FileResponse:
         index_file = DRIVER_WEB_DIR / "index.html"
         if not index_file.exists():
             raise HTTPException(status_code=404, detail="Driver index.html not found")
         return FileResponse(index_file)
+
+    @application.get("/health")
+    def health() -> JSONResponse:
+        if db_manager is not None:
+            try:
+                db_manager.health_check()
+                return JSONResponse(
+                    status_code=200,
+                    content={
+                        "status": "ok",
+                        "storage_backend": "postgresql_postgis",
+                        "database": "connected",
+                    },
+                )
+            except DatabaseError as exc:
+                return JSONResponse(
+                    status_code=503,
+                    content={
+                        "status": "error",
+                        "storage_backend": "postgresql_postgis",
+                        "database": "unreachable",
+                        "detail": str(exc),
+                    },
+                )
+        return JSONResponse(
+            status_code=200,
+            content={
+                "status": "ok",
+                "storage_backend": "json_geojson",
+                "database": "not_configured",
+            },
+        )
 
     @application.get("/api/config/public")
     def get_public_config() -> dict[str, Any]:
@@ -486,6 +570,113 @@ def create_app(
             "eligible_segments": eligible_count,
             "estimates_available": eligible_count > 0,
         }
+
+    # --- Isolated Demo Mode Endpoints (Never touch real Sitabuldi data) ---
+
+    @application.get("/api/demo/feed")
+    def get_demo_feed() -> dict[str, Any]:
+        return demo_env.get_driver_feed()
+
+    @application.post("/api/demo/segments/{segment_id}/verify")
+    def verify_demo_segment(segment_id: str, payload: VerificationPayload) -> dict[str, Any]:
+        demo_fc = demo_env.get_merged_segments()
+        target = next(
+            (f for f in demo_fc["features"] if f["properties"]["segment_id"] == segment_id),
+            None,
+        )
+        if target is None:
+            raise HTTPException(status_code=404, detail=f"Demo segment not found: {segment_id}")
+
+        if payload.suitability_status == "Legally verified":
+            if not payload.legal_parking_permission:
+                raise HTTPException(
+                    status_code=422,
+                    detail="legal_parking_permission must be true when suitability_status is 'Legally verified'.",
+                )
+            if payload.verified_capacity is None or payload.verified_capacity <= 0:
+                raise HTTPException(
+                    status_code=422,
+                    detail="verified_capacity > 0 is required when marking a segment as Legally verified.",
+                )
+
+        rec_kwargs = payload.model_dump(exclude_none=True)
+        rec = VerificationRecord(segment_id=segment_id, **rec_kwargs)
+        saved = demo_env.verification_store.upsert(rec)
+        props = target["properties"]
+        updated = assess_single_segment(
+            props=props,
+            start_degree=int(props.get("start_node_degree", 1)),
+            end_degree=int(props.get("end_node_degree", 1)),
+            verification=saved,
+        )
+        return {
+            "demo_mode": True,
+            "segment_id": segment_id,
+            "verification": saved.model_dump(),
+            "suitability_status": updated["suitability_status"],
+            "map_color_state": updated["map_color_state"],
+            "map_color": updated["map_color"],
+        }
+
+    @application.post("/api/demo/parking/sessions")
+    def start_demo_session(payload: StartSessionPayload) -> dict[str, Any]:
+        try:
+            session = demo_env.coordinator.start_session(
+                segment_id=payload.segment_id,
+                user_id=payload.user_id,
+                vehicle_type=payload.vehicle_type,
+                confirmation_source=payload.confirmation_source,
+                idempotency_key=payload.idempotency_key,
+            )
+            avail = demo_env.coordinator.get_segment_availability(payload.segment_id)
+            return {
+                "demo_mode": True,
+                "session": session.model_dump(mode="json"),
+                "availability": avail.model_dump(mode="json"),
+            }
+        except SegmentNotEligibleError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+        except (DuplicateEventError, CapacityExceededError) as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @application.post("/api/demo/parking/sessions/{session_id}/departure")
+    def depart_demo_session(session_id: str) -> dict[str, Any]:
+        try:
+            session = demo_env.coordinator.confirm_departure(session_id=session_id)
+            avail = demo_env.coordinator.get_segment_availability(session.segment_id)
+            return {
+                "demo_mode": True,
+                "session": session.model_dump(mode="json"),
+                "availability": avail.model_dump(mode="json"),
+            }
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail=str(exc)) from exc
+        except DuplicateEventError as exc:
+            raise HTTPException(status_code=409, detail=str(exc)) from exc
+
+    @application.post("/api/demo/parking/reports")
+    def submit_demo_report(payload: PartnerReportPayload) -> dict[str, Any]:
+        try:
+            obs = demo_env.coordinator.submit_report(
+                segment_id=payload.segment_id,
+                source=payload.source,
+                observed_occupied=payload.observed_occupied,
+                confidence=payload.confidence,
+                reporter_id=payload.reporter_id,
+                notes=payload.notes,
+            )
+            avail = demo_env.coordinator.get_segment_availability(payload.segment_id)
+            return {
+                "demo_mode": True,
+                "observation": obs.model_dump(mode="json"),
+                "availability": avail.model_dump(mode="json"),
+            }
+        except SegmentNotEligibleError as exc:
+            raise HTTPException(status_code=403, detail=str(exc)) from exc
+
+    @application.post("/api/demo/reset")
+    def reset_demo_environment() -> dict[str, Any]:
+        return demo_env.reset()
 
     return application
 

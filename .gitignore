@@ -14,3 +14,4 @@ build/
 
 # Optional local raw cache (keep processed datasets or regenerate)
 data/raw/*.json
+data/demo/
